@@ -1,5 +1,5 @@
 ---
-meta_title: "Comment aider un enfant dyslexique à la maison | Au-delà des Dys"
+meta_title: "Comment aider un enfant dyslexique à la maison ?"
 meta_description: "Comment aider un enfant dyslexique à la maison : lecture, fatigue, motivation, outils et conseils concrets pour progresser sans conflit."
 url: "/aider-enfant-dyslexique"
 article_id: "SEO-ADD-002"

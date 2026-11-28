@@ -1,5 +1,5 @@
 ---
-meta_title: "Dyslexie : aider un enfant à lire plus facilement sans le mettre en échec"
+meta_title: "Dyslexie : exercices pour lire avec plus de fluidité"
 meta_description: "Lecture et dyslexie : exercices courts, fluidité, compréhension et lecture partagée pour accompagner un enfant sans augmenter sa fatigue."
 url: "/lecture-dyslexie-fluidite"
 article_id: "SEO-ADD-024"

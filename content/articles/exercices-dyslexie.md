@@ -1,12 +1,13 @@
 ---
-meta_title: "Exercices dyslexie enfant : lecture, sons et syllabes"
-meta_description: "Exercices pour enfant dyslexique : sons, syllabes, décodage et fluidité. Des activités courtes et progressives à faire à la maison."
+meta_title: "Exercices de lecture et dyslexie du CP au collège"
+meta_description: "Choisissez des exercices de lecture du CP au collège : confusions b/d et p/q, phonèmes, syllabes, fluidité et compréhension."
 url: "/exercices-dyslexie"
 article_id: "SEO-ADD-008"
 article_type: "satellite"
+date_modified: "2026-11-28"
 ---
 
-# Les meilleurs exercices pour améliorer la lecture d’un enfant dyslexique
+# Exercices de lecture pour les enfants dyslexiques
 
 Lorsqu’un enfant dyslexique peine à lire, l’envie de multiplier les exercices est compréhensible. Pourtant, progresser ne consiste pas à répéter toujours plus longtemps la même tâche. Un entraînement utile cible une compétence précise, respecte le niveau réel de l’enfant et s’arrête avant que la fatigue ne transforme chaque mot en obstacle.
 
@@ -19,6 +20,23 @@ Découvrez **22 activités gratuites** pour s’entraîner progressivement aux s
 Les exercices proposés ici travaillent progressivement l’écoute des sons, les syllabes, le décodage et la fluidité. Ils peuvent compléter les apprentissages à la maison, mais doivent rester cohérents avec les recommandations de l’enseignant et de l’orthophoniste.
 
 > **Avertissement :** ces exercices constituent un complément d’entraînement. Ils ne sont pas un traitement et ne remplacent ni un bilan ni une prise en soin professionnelle.
+
+## Choisir un exercice de lecture par niveau
+
+- [CP : assembler les sons et lire une phrase courte](/exercices-dyslexie-cp)
+- [CE1 : lire des mots contenant ou et relire une phrase](/exercices-dyslexie-ce1)
+- [CE2 : travailler le décodage et la compréhension](/exercices-dyslexie-ce2)
+- [CM1 et CM2 : retrouver les informations et résumer](/exercices-dyslexie-cm1-cm2)
+- [Collège : comprendre une consigne en plusieurs étapes](/exercices-dyslexie-college)
+
+## Choisir un exercice selon la difficulté
+
+- [Distinguer les lettres b et d](/exercice-confusion-b-d)
+- [Distinguer les lettres p et q](/exercice-confusion-p-q)
+- [Assembler et lire des syllabes](/exercices-lecture-syllabes)
+- [Écouter et manipuler les phonèmes](/exercices-phonemes-lecture)
+
+Commencez par une activité que l’enfant peut faire avec un peu d’aide. Le niveau indiqué sert à repérer un support adapté à son aisance en lecture.
 
 ## Pourquoi les exercices sont utiles
 
@@ -77,11 +95,11 @@ L’enfant peut également créer des pseudo-mots et les lire. Comme ils ne peuv
 
 ### La syllabe manquante
 
-Montrez une image et deux parties du mot, par exemple « pa — llon » pour « papillon ». L’enfant choisit la syllabe manquante parmi deux cartes. Réduisez les options si la recherche visuelle devient trop lourde.
+Montrez une image et deux parties du mot, par exemple « to — te » pour « tomate ». L’enfant choisit la syllabe manquante parmi deux cartes. Réduisez les options si la recherche visuelle devient trop lourde.
 
 ### Les familles de syllabes
 
-Classez des mots selon une syllabe commune : « maison, maman, tomate ». L’exercice apprend à repérer une même unité dans différentes positions. Dites et lisez chaque mot avant le classement si nécessaire.
+Classez des mots selon une syllabe commune : « lama, salade, koala ». L’exercice apprend à repérer une même unité dans différentes positions. Dites et lisez chaque mot avant le classement si nécessaire.
 
 ## Exercices de lecture
 

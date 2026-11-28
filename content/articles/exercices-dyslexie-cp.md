@@ -1,0 +1,30 @@
+---
+meta_title: "Exercices de lecture au CP et dyslexie"
+meta_description: "Trois activités courtes de lecture au CP pour travailler les sons connus, assembler les syllabes puis lire une phrase."
+url: "/exercices-dyslexie-cp"
+article_id: "SEO-ADD-029"
+article_type: "satellite"
+date_published: "2026-11-28"
+---
+
+# Exercices de lecture au CP et dyslexie
+
+Pour choisir un exercice au CP, partez des correspondances entre lettres et sons déjà travaillées en classe. Les exemples ci-dessous utilisent des lettres courantes. Remplacez un mot si l’enfant n’a pas encore étudié son graphème.
+
+## Du son à la carte
+
+Disposez les cartes **m**, **s** et **l**. Prononcez /m/ et demandez à l’enfant de pointer la carte. Faites ensuite l’inverse : l’enfant voit **s** et produit le son /s/. Alternez les deux sens seulement quand chacun est accessible séparément.
+
+## De la carte au mot
+
+Faites lire **ma**, **mi**, **la**. Placez les cartes **la** et **ma** à la suite. Une fois **lama** lu, demandez de retrouver **ma** à la fin du mot. L’enfant peut couvrir le début puis relire le mot entier.
+
+## Du mot à la phrase
+
+Écrivez **Mila a mal.** Lisez le prénom ensemble si nécessaire. Après la lecture, demandez qui a mal. La réponse est **Mila**. Si le point gêne la lecture, montrez où faire une pause puis lisez la phrase à deux voix.
+
+Vous pouvez vous arrêter après une seule activité. Retrouvez [d’autres séries de syllabes à décoder](/exercices-lecture-syllabes) pour varier le support.
+
+## Continuer l’entraînement
+
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.

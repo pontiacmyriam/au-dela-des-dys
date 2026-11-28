@@ -26,7 +26,7 @@
       "dest": "/$1/index.html"
     },
     {
-      "src": "/(dyslexie-premiers-signes|aider-enfant-dyslexique|dysorthographie|jeux-dyslexie|diagnostic-dyslexie|difference-dyslexie-dysorthographie-dysgraphie|professionnel-troubles-dys|exercices-dyslexie|devoirs-enfant-dys|amenagement-scolaire-dys|enfant-lit-lentement|dyslexie-confiance-en-soi|outils-dyslexie|expliquer-dyslexie-enfant|idees-recues-dyslexie|apprendre-a-lire|dyslexie-ecole|inverse-confond-lettres|livres-dyslexie|parcours-enfant-dys)/?",
+      "src": "/(adapter-enseignement-dyslexie|aider-enfant-dyslexique|amenagement-scolaire-dys|apprendre-a-lire|devoirs-enfant-dys|diagnostic-dyslexie|difference-dyslexie-dysorthographie-dysgraphie|dyslexie-college-amenagements|dyslexie-confiance-en-soi|dyslexie-ecole|dyslexie-premiers-signes|dysorthographie|enfant-lit-lentement|exercice-confusion-b-d|exercice-confusion-p-q|exercices-dyslexie|exercices-dyslexie-ce1|exercices-dyslexie-ce2|exercices-dyslexie-cm1-cm2|exercices-dyslexie-college|exercices-dyslexie-cp|exercices-lecture-syllabes|exercices-phonemes-lecture|expliquer-dyslexie-enfant|idees-recues-dyslexie|inverse-confond-lettres|jeux-dyslexie|lecture-dyslexie-fluidite|livres-dyslexie|outils-dyslexie|parcours-enfant-dys|professionnel-troubles-dys)/?",
       "dest": "/$1/index.html"
     },
     {

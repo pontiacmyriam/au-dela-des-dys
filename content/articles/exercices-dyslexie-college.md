@@ -1,0 +1,30 @@
+---
+meta_title: "Dyslexie au collège : exercices sur les consignes"
+meta_description: "Trois exercices avec corrigés pour lire une consigne au collège, repérer le verbe et organiser sa réponse."
+url: "/exercices-dyslexie-college"
+article_id: "SEO-ADD-032"
+article_type: "satellite"
+date_published: "2026-11-28"
+---
+
+# Dyslexie au collège : exercices sur les consignes
+
+Au collège, une consigne peut demander plusieurs actions dans une seule phrase. Cet exercice peut se faire avec une consigne de cours et deux couleurs, ou simplement en soulignant au crayon.
+
+## Repérer le verbe qui indique l’action
+
+Lisez **Souligne les deux arguments du texte, puis explique lequel te paraît le plus convaincant.** Relevez les verbes **souligne** et **explique**. Demandez quelle action vient en premier. Il faut d’abord identifier et souligner deux arguments.
+
+## Découper une consigne de sciences
+
+Proposez **Observe le tableau et compare les températures relevées à 8 h et à 16 h.** L’élève peut noter **1. Trouver les deux valeurs. 2. Dire laquelle est la plus élevée, ou signaler qu’elles sont égales.** Si le tableau indique **12 °C** à 8 h et **18 °C** à 16 h, la valeur la plus élevée est celle de 16 h.
+
+## Vérifier la forme attendue
+
+Lisez **Cite deux causes du phénomène en une phrase.** Demandez quels éléments contrôler avant de rendre le travail. Il faut avoir écrit **deux causes** et construit **une seule phrase**. La reformulation à voix haute peut aider avant l’écriture.
+
+L’élève peut réutiliser ces étapes sur une consigne réelle. Consultez également les [aménagements pour les élèves dyslexiques au collège](/dyslexie-college-amenagements).
+
+## Continuer l’entraînement
+
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.

@@ -1,5 +1,5 @@
 ---
-meta_title: "Mon enfant inverse ou confond les lettres : faut-il consulter ?"
+meta_title: "Mon enfant confond les lettres : quand consulter ?"
 meta_description: "Les inversions et confusions de lettres sont-elles normales ? Découvrez quand elles font partie de l’apprentissage et quand demander un avis professionnel."
 url: "/inverse-confond-lettres"
 article_id: "SEO-ADD-018"

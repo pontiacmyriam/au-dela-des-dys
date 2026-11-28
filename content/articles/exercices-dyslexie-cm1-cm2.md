@@ -1,0 +1,32 @@
+---
+meta_title: "Exercices de lecture au CM1 et CM2 pour élèves Dys"
+meta_description: "Activités de lecture au CM1 et CM2 pour repérer les informations importantes, relier les phrases et résumer."
+url: "/exercices-dyslexie-cm1-cm2"
+article_id: "SEO-ADD-031"
+article_type: "satellite"
+date_published: "2026-11-28"
+---
+
+# Exercices de lecture au CM1 et CM2 pour élèves Dys
+
+Au CM1 et au CM2, on peut conserver des thèmes adaptés à l’âge avec des textes courts et bien espacés. Essayez ce microtexte original, à lire en alternance si nécessaire.
+
+> Mercredi, le club prépare une exposition sur les volcans. Lina apporte une pierre sombre. Avant d’ouvrir la salle, Sami écrit une étiquette expliquant d’où elle vient.
+
+## Repérer les informations utiles
+
+Demandez à l’enfant de retrouver **quand** le club se prépare et **sur quoi** porte l’exposition. Les réponses sont **mercredi** et **sur les volcans**. Il peut montrer les mots dans le texte avant de répondre oralement.
+
+## Relier deux phrases
+
+Demandez ce que désigne **elle** dans la dernière phrase. La réponse est **la pierre**. Relisez ensemble les deux dernières phrases et remplacez mentalement **elle** par **la pierre** pour vérifier que le sens tient.
+
+## Résumer pour quelqu’un qui découvre le texte
+
+Proposez le début **Le club prépare…**. Un résumé possible est **Le club prépare une exposition sur les volcans et présente une pierre avec une étiquette.** Acceptez une formulation différente qui garde les informations principales.
+
+Si le texte reste difficile à déchiffrer, l’adulte peut le lire une première fois. Voyez aussi les [consignes de lecture adaptées au collège](/exercices-dyslexie-college).
+
+## Continuer l’entraînement
+
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.

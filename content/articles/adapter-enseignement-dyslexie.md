@@ -1,5 +1,5 @@
 ---
-meta_title: "Adapter l’enseignement à un élève dyslexique : 15 pistes concrètes"
+meta_title: "Dyslexie en classe : 15 adaptations pédagogiques"
 meta_description: "Comment adapter l’enseignement à un élève dyslexique ? 15 aménagements concrets pour les consignes, la lecture, l’écrit et les évaluations."
 url: "/adapter-enseignement-dyslexie"
 article_id: "SEO-ADD-021"
