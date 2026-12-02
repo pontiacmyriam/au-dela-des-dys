@@ -1,12 +1,20 @@
 ---
-meta_title: "Exercices de lecture au CE1 et dyslexie"
-meta_description: "Des exercices de lecture au CE1 pour repérer ou, lire des mots en contexte et relire une phrase avec compréhension."
+meta_title: "Exercices dyslexie CE1 : mots, phrases et fiches PDF"
+meta_description: "Au CE1, entraînez-vous à lire des mots et à comprendre qui agit dans une phrase avec deux fiches gratuites à imprimer."
 url: "/exercices-dyslexie-ce1"
 article_id: "SEO-ADD-030"
 article_type: "satellite"
 date_published: "2026-11-28"
+date_modified: "2026-12-02"
 ---
 
+
+## Deux fiches gratuites à imprimer
+
+- [Repérer « on » dans les mots (PDF A4)](/fiches-dyslexie/ce1-mots-son-on.pdf)
+- [Lire une phrase et retrouver qui agit (PDF A4)](/fiches-dyslexie/ce1-qui-fait-quoi.pdf)
+
+[Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
 # Exercices de lecture au CE1 et dyslexie
 
 En CE1, reprenez des correspondances déjà enseignées. Cette séance se concentre sur **ou**. Préparez quatre mots espacés sur une feuille et gardez un cache en papier si l’enfant perd sa place.
