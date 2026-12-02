@@ -1,11 +1,21 @@
 ---
-meta_title: "Exercices de lecture au CE2 et dyslexie"
-meta_description: "Exercices adaptés à un enfant dyslexique en CE2 : lecture, sons, orthographe et compréhension, avec des séances courtes et progressives."
+meta_title: "Exercices dyslexie CE2 : fluidité et compréhension"
+meta_description: "Au CE2, lisez par groupes de mots et remettez un récit dans l’ordre. Deux fiches de lecture corrigées à imprimer."
 url: "/exercices-dyslexie-ce2"
 article_id: "SEO-ADD-022"
 article_type: "satellite"
+date_modified: "2026-12-02"
 ---
 
+
+## Deux fiches gratuites à imprimer
+
+- [Lire par groupes de mots (PDF A4)](/fiches-dyslexie/ce2-lecture-groupes-de-mots.pdf)
+- [Remettre un récit dans l’ordre (PDF A4)](/fiches-dyslexie/ce2-ordre-du-recit.pdf)
+
+[Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
+
+[Essayez les 20 premières questions gratuites en ligne](/#root) pour poursuivre au rythme de l’enfant.
 # Exercices pour un enfant dyslexique en CE2 : quoi travailler ?
 
 En CE2, les textes s’allongent, les consignes deviennent plus nombreuses et l’écrit intervient dans presque toutes les matières. Pour un enfant dyslexique, multiplier les fiches n’est pas forcément la meilleure réponse. Une séance courte, ciblée sur une difficulté précise et répétée régulièrement est souvent plus facile à intégrer au quotidien.

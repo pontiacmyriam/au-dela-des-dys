@@ -1,23 +1,21 @@
 ---
-meta_title: "Exercices de lecture et dyslexie du CP au collège"
-meta_description: "Choisissez des exercices de lecture du CP au collège : confusions b/d et p/q, phonèmes, syllabes, fluidité et compréhension."
+meta_title: "Exercices dyslexie gratuits : lecture du CP au collège"
+meta_description: "Exercices de lecture du CP au collège et 10 fiches PDF gratuites : sons, syllabes, fluidité et compréhension. Choisissez par niveau ou difficulté."
 url: "/exercices-dyslexie"
 article_id: "SEO-ADD-008"
 article_type: "satellite"
-date_modified: "2026-11-28"
+date_modified: "2026-12-02"
 ---
 
 # Exercices de lecture pour les enfants dyslexiques
 
 Lorsqu’un enfant dyslexique peine à lire, l’envie de multiplier les exercices est compréhensible. Pourtant, progresser ne consiste pas à répéter toujours plus longtemps la même tâche. Un entraînement utile cible une compétence précise, respecte le niveau réel de l’enfant et s’arrête avant que la fatigue ne transforme chaque mot en obstacle.
 
-## Votre enfant peine à lire ou à assembler les syllabes ?
+## Commencer par une fiche ou une activité en ligne
 
-Découvrez **22 activités gratuites** pour s’entraîner progressivement aux sons, aux syllabes et aux mots, à son rythme. Ces exercices complètent l’accompagnement éducatif et orthophonique.
+[Téléchargez les 10 fiches de lecture gratuites à imprimer](/fiches-dyslexie-a-imprimer). Chaque fiche propose un exercice ciblé sur une page A4 avec des repères de correction.
 
-**CTA principal :** Essayer les 22 activités gratuites
-
-Les exercices proposés ici travaillent progressivement l’écoute des sons, les syllabes, le décodage et la fluidité. Ils peuvent compléter les apprentissages à la maison, mais doivent rester cohérents avec les recommandations de l’enseignant et de l’orthophoniste.
+Pour un entraînement interactif, [essayez les 20 premières questions gratuites](/#root) et avancez à votre rythme.
 
 > **Avertissement :** ces exercices constituent un complément d’entraînement. Ils ne sont pas un traitement et ne remplacent ni un bilan ni une prise en soin professionnelle.
 

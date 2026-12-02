@@ -1,12 +1,20 @@
 ---
-meta_title: "Exercices de lecture au CM1 et CM2 pour élèves Dys"
-meta_description: "Activités de lecture au CM1 et CM2 pour repérer les informations importantes, relier les phrases et résumer."
+meta_title: "Exercices dyslexie CM1 et CM2 : compréhension et PDF"
+meta_description: "Au CM1 et au CM2, justifiez une réponse par un indice et résumez un paragraphe. Deux fiches PDF gratuites et corrigées."
 url: "/exercices-dyslexie-cm1-cm2"
 article_id: "SEO-ADD-031"
 article_type: "satellite"
 date_published: "2026-11-28"
+date_modified: "2026-12-02"
 ---
 
+
+## Deux fiches gratuites à imprimer
+
+- [Justifier une réponse avec un indice (PDF A4)](/fiches-dyslexie/cm1-cm2-indices-dans-le-texte.pdf)
+- [Résumer un paragraphe en une phrase (PDF A4)](/fiches-dyslexie/cm1-cm2-resumer-un-paragraphe.pdf)
+
+[Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
 # Exercices de lecture au CM1 et CM2 pour élèves Dys
 
 Au CM1 et au CM2, on peut conserver des thèmes adaptés à l’âge avec des textes courts et bien espacés. Essayez ce microtexte original, à lire en alternance si nécessaire.
