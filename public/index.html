@@ -66,55 +66,6 @@
     <script>
       (function(){var intro=document.getElementById('conversion-intro');var starts=document.querySelectorAll('.cro-start');var skip=document.getElementById('cro-skip');function hideIntro(){if(intro)intro.style.display='none';try{localStorage.setItem('conversionIntroSeen','1');}catch(e){}setTimeout(function(){var root=document.getElementById('root');if(root)root.scrollIntoView({behavior:'smooth',block:'start'});},50);}try{if(localStorage.getItem('avatar')||localStorage.getItem('conversionIntroSeen'))intro.style.display='none';}catch(e){}starts.forEach(function(start){start.addEventListener('click',function(e){e.preventDefault();hideIntro();});});if(skip)skip.addEventListener('click',hideIntro);})();
     </script>
-    <script>
-      (function(){
-        function cleanText(node){return (node&&node.textContent||'').replace(/\s+/g,' ').trim();}
-        function track(name){try{if(window.__auDelaDesDysGaConfigured&&window.dataLayer){window.dataLayer.push({event:name});}}catch(e){}}
-        function bindTrack(button,name){if(button&&!button.dataset.croTracked){button.dataset.croTracked='1';button.addEventListener('click',function(){track(name);});}}
-        function enhancePaywall(){
-          var headings=Array.from(document.querySelectorAll('h1'));
-          var title=headings.find(function(h){return cleanText(h).indexOf('Cette activité est réservée aux abonnés')===0||cleanText(h).indexOf('Vous avez terminé la partie gratuite')===0;});
-          if(!title)return;
-          var card=title.parentElement;
-          if(!card)return;
-          title.textContent='Vous avez terminé la partie gratuite 🎉';
-          var paragraph=Array.from(card.querySelectorAll('p')).find(function(p){return cleanText(p).indexOf('Débloquez tous les exercices')===0||cleanText(p).indexOf('Continuez avec le parcours complet')===0;});
-          if(paragraph)paragraph.textContent='Continuez avec le parcours complet pour garder la même progression en lecture, écriture et compréhension.';
-          var subscribe=Array.from(card.querySelectorAll('button')).find(function(b){return cleanText(b)==='S’abonner'||cleanText(b).indexOf('Débloquer le parcours')===0;});
-          if(subscribe){subscribe.textContent='Débloquer le parcours — 7,99 €/mois';bindTrack(subscribe,'cro_paywall_subscribe_click');}
-          if(!card.querySelector('.cro-paywall-box')){
-            var box=document.createElement('div');box.className='cro-paywall-box';box.innerHTML='<strong>Avec le parcours complet :</strong><div>✓ Tous les exercices de lecture, écriture et compréhension</div><div>✓ Les aides intégrées et la progression déjà commencée</div><div>✓ Le scanner de consignes pour faciliter la lecture</div><div>✓ 7,99 € par mois, paiement sécurisé via Stripe</div>';
-            if(subscribe)card.insertBefore(box,subscribe);else card.appendChild(box);
-          }
-          if(subscribe&&!subscribe.nextElementSibling?.classList?.contains('cro-payment-note')){var note=document.createElement('div');note.className='cro-payment-note';note.textContent='Vous vérifiez la commande avant le paiement sur la page Stripe.';subscribe.insertAdjacentElement('afterend',note);}
-        }
-        function enhanceParents(){
-          var headings=Array.from(document.querySelectorAll('h1'));
-          var title=headings.find(function(h){return cleanText(h).indexOf('Espace Parents')!==-1;});
-          if(!title)return;
-          var card=title.closest('div');
-          while(card&&card!==document.body&&!Array.from(card.querySelectorAll('button')).some(function(b){return cleanText(b)==='S’abonner'||cleanText(b).indexOf('Débloquer le parcours complet')===0;})){card=card.parentElement;}
-          if(!card||card===document.body)return;
-          var subscribe=Array.from(card.querySelectorAll('button')).find(function(b){return cleanText(b)==='S’abonner'||cleanText(b).indexOf('Débloquer le parcours complet')===0;});
-          if(subscribe){subscribe.textContent='Débloquer le parcours complet — 7,99 €/mois';bindTrack(subscribe,'cro_parent_space_subscribe_click');}
-          if(!card.querySelector('.cro-inline-offer')){
-            var offer=document.createElement('section');offer.className='cro-inline-offer';offer.setAttribute('aria-label','Abonnement Au-delà des Dys');offer.innerHTML='<strong>Après les 22 activités gratuites, continuez pour 7,99 € / mois</strong><p>Votre enfant garde le même environnement et poursuit le parcours complet, sans recommencer ailleurs.</p><div class="cro-inline-list"><span>✓ Lecture, écriture et compréhension</span><span>✓ Progression pas à pas</span><span>✓ Aides intégrées</span><span>✓ Scanner de consignes</span></div>';
-            if(subscribe)subscribe.insertAdjacentElement('beforebegin',offer);
-          }
-        }
-        function enhanceCheckout(){
-          var heading=Array.from(document.querySelectorAll('h2')).find(function(h){return cleanText(h)==='Avant de poursuivre vers le paiement'||cleanText(h)==='Votre abonnement Au-delà des Dys';});
-          if(!heading)return;
-          var modal=heading.parentElement;if(!modal)return;
-          heading.textContent='Votre abonnement Au-delà des Dys';
-          var p=modal.querySelector('p');if(p)p.textContent='Parcours complet : 7,99 € par mois. Vous pourrez vérifier le récapitulatif avant de payer sur la page sécurisée Stripe.';
-          var buttons=Array.from(modal.querySelectorAll('button'));var checkout=buttons.find(function(b){return cleanText(b)==='Continuer vers Stripe'||cleanText(b).indexOf('S’abonner — 7,99')===0;});
-          if(checkout){checkout.textContent='S’abonner — 7,99 €/mois';bindTrack(checkout,'cro_checkout_handoff_click');}
-          if(!modal.querySelector('.cro-payment-note')){var note=document.createElement('div');note.className='cro-payment-note';note.textContent='Paiement sécurisé via Stripe. Les CGV et la politique de confidentialité restent accessibles avant validation.';var actions=checkout&&checkout.parentElement;if(actions)actions.insertAdjacentElement('beforebegin',note);}
-        }
-        var scheduled=false;function run(){scheduled=false;enhancePaywall();enhanceParents();enhanceCheckout();}
-        var observer=new MutationObserver(function(){if(!scheduled){scheduled=true;requestAnimationFrame(run);}});observer.observe(document.getElementById('root'),{childList:true,subtree:true});run();
-      })();
-    </script>
+
   </body>
 </html>

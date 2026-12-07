@@ -572,7 +572,7 @@ export default function App() {
   useEffect(() => {
     return () => {
       stopCamera();
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
     };
   }, []);
 
@@ -583,7 +583,7 @@ export default function App() {
       setCameraError("");
       setScannerSpeaking(false);
       setScannerPaused(false);
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
     }
   }, [screen]);
 
@@ -663,6 +663,8 @@ export default function App() {
   const [quizChoice, setQuizChoice] = useState(null);
   const [quizAudioPlayed, setQuizAudioPlayed] = useState(false);
   const [passiveRepeated, setPassiveRepeated] = useState(false);
+  const [readObserved, setReadObserved] = useState(false);
+  const isAdvice = isPassiveListening && /^Écoute bien le mot avant de l[’']écrire/i.test(instructionText);
   const [intruderSolved, setIntruderSolved] = useState(false);
   const intruderWords = extractIntruderWords(instructionText);
 
@@ -705,6 +707,7 @@ export default function App() {
     setIntruderSolved(false);
     setQuizAudioPlayed(false);
     setPassiveRepeated(false);
+    setReadObserved(false);
     setAnswer("");
     setHelpLevel(0);
     setFeedback("");
@@ -940,7 +943,7 @@ export default function App() {
     // learner hears only "midi" and cannot know whether to listen or to write.
     // The written answer stays hidden until the child attempts the exercise.
     if (needsWriting && expectedRaw && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
       const kind = isPhrase ? 'la phrase' : 'le mot';
       const instruction = new SpeechSynthesisUtterance(`Écris ${kind} : ${expectedRaw}`);
       instruction.lang = "fr-FR";
@@ -1018,7 +1021,7 @@ export default function App() {
       setScannerReviewed(false);
       setScannerSpeaking(false);
       setScannerPaused(false);
-      window.speechSynthesis.cancel();
+      window.speechSynthesis?.cancel();
 
       const result = await Tesseract.recognize(imageSource, "fra", {
         logger: (m) => {
@@ -1060,7 +1063,11 @@ export default function App() {
   }
 
   function speakScannerText() {
-    if (!scannedText) return;
+    if (!scannedText || !scannerReviewed) return;
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+      setScannerStatus("La lecture vocale n’est pas disponible dans ce navigateur. Le texte reste lisible et modifiable.");
+      return;
+    }
 
     window.speechSynthesis.cancel();
 
@@ -1081,6 +1088,7 @@ speech.volume = 1;
     };
 
     speech.onerror = () => {
+      setScannerStatus("La lecture vocale n’a pas démarré. Vérifie les réglages de voix et le volume de ton appareil.");
       setScannerSpeaking(false);
       setScannerPaused(false);
     };
@@ -1095,19 +1103,20 @@ speech.volume = 1;
   }
 
   function resumeScannerSpeech() {
+    if (!scannerPaused || !window.speechSynthesis) return;
     window.speechSynthesis.resume();
     setScannerPaused(false);
     setScannerSpeaking(true);
   }
 
   function stopScannerSpeech() {
-    window.speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     setScannerSpeaking(false);
     setScannerPaused(false);
   }
 
   function resetScanner() {
-    window.speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     stopCamera();
     setCameraOpen(false);
     setCameraError("");
@@ -1272,8 +1281,8 @@ speech.volume = 1;
 
   function renderAppShell(active, children) {
     return (
-      <div className={animationsReduced ? "world-motion-off" : ""} style={styles.desktopPage}>
-        <div style={styles.appFrame}>
+      <div className={["learning-shell", animationsReduced ? "world-motion-off" : ""].join(" ")} style={styles.desktopPage}>
+        <div className="learning-frame" style={styles.appFrame}>
           {renderSidebar(active)}
           <main style={styles.mainPanel}>
             {children}
@@ -1502,9 +1511,13 @@ speech.volume = 1;
           </button>
         </div>
 
-        <button style={styles.btn} onClick={handleSubscribe}>
-          S’abonner
-        </button>
+        <section className="parent-offer" aria-label="Abonnement Au-delà des Dys">
+          <h2>Le parcours complet</h2>
+          <p>Les 22 activités de découverte et le scanner de consignes sont accessibles sans abonnement. Le parcours supplémentaire de lecture et d’écriture est proposé à <strong>7,99 € par mois</strong>.</p>
+          {hasActiveSubscription ? <p>Votre accès au parcours complet est actif.</p> :
+            <button style={styles.btn} onClick={handleSubscribe}>Débloquer le parcours — 7,99 €/mois</button>}
+          <p>Vous vérifiez votre commande avant tout paiement sur la page Stripe.</p>
+        </section>
 
         <div style={styles.parentsText}>
           <h2>Bienvenue</h2>
@@ -1588,7 +1601,7 @@ speech.volume = 1;
         </div>
 
         <p style={styles.scannerIntro}>
-          Pour un meilleur résultat, photographie ou importe un seul exercice à la fois. Évite de scanner toute la page : l’application aide à lire la consigne et le texte de l’exercice, mais ne donne jamais les réponses.
+          Le scanner est accessible sans abonnement. Pour un meilleur résultat, photographie ou importe un seul exercice à la fois, sans nom ni information personnelle. Il aide à lire la consigne et le texte, sans donner les réponses.
         </p>
 
         {!cameraOpen && (
@@ -1681,15 +1694,15 @@ speech.volume = 1;
             </div>
 
             <div style={styles.scannerControlRow}>
-              <button style={styles.btnSecondary} onClick={pauseScannerSpeech}>
+              <button style={styles.btnSecondary} disabled={!scannerSpeaking || scannerPaused} onClick={pauseScannerSpeech}>
                 ⏸️ Pause
               </button>
 
-              <button style={styles.btnSecondary} onClick={resumeScannerSpeech}>
+              <button style={styles.btnSecondary} disabled={!scannerPaused} onClick={resumeScannerSpeech}>
                 ▶️ Reprendre
               </button>
 
-              <button style={styles.btnSecondary} onClick={stopScannerSpeech}>
+              <button style={styles.btnSecondary} disabled={!scannerSpeaking && !scannerPaused} onClick={stopScannerSpeech}>
                 ⏹️ Stop
               </button>
             </div>
@@ -1890,14 +1903,13 @@ speech.volume = 1;
       <div style={styles.finishCard}>
         <div style={{ fontSize: 64 }}>🔒</div>
         <h1 style={styles.finishTitle}>
-          Cette activité est réservée aux abonnés.
+          Tu as découvert le parcours gratuit 🎉
         </h1>
         <p style={styles.finishText}>
-          Débloquez tous les exercices de lecture, d’écriture et de compréhension
-          pour 7,99 € par mois.
+          Bravo pour tes efforts ! Tu peux refaire tes activités gratuites. Demande à un adulte si tu souhaites continuer.
         </p>
-        <button style={styles.btn} onClick={handleSubscribe}>
-          S’abonner
+        <button style={styles.btn} onClick={() => setScreen("parents")}>
+          Voir avec un parent
         </button>
         <button style={styles.btnSecondary} onClick={goBackToMenu}>
           ← Retour au menu
@@ -1960,7 +1972,7 @@ speech.volume = 1;
           </div>
 
           <div style={styles.mainInstructionText}>
-            {isQuiz ? "Écoute puis choisis la bonne réponse" : isPassiveListening ? "Écoute, puis répète" : getDisplayedInstruction(instructionText)}
+            {isQuiz ? "Écoute puis choisis la bonne réponse" : isPassiveListening ? (isAdvice ? "Écoute ce conseil" : "Écoute, puis répète") : getDisplayedInstruction(instructionText)}
           </div>
 
           {isPassiveListening && <div style={styles.readingSentence}>{instructionText}</div>}
@@ -2004,12 +2016,12 @@ speech.volume = 1;
 
         {isPassiveListening && (
           <div style={{ textAlign: 'center', margin: '14px auto' }}>
-            <p>Écoute le modèle, puis répète doucement à voix haute.</p>
+            <p>{isAdvice ? "Écoute ce conseil avant de continuer." : "Écoute le modèle, puis répète doucement à voix haute."}</p>
             <button style={styles.btnSecondary} disabled={!quizAudioPlayed} onClick={() => {
               setPassiveRepeated(true);
-              setFeedback('Bravo d’avoir essayé ! Tu peux réécouter ou continuer.');
+              setFeedback(isAdvice ? 'Très bien, tu peux continuer.' : 'Bravo d’avoir essayé ! Tu peux réécouter ou continuer.');
               setRobotMood('happy');
-            }}>🗣️ J’ai répété</button>
+            }}>{isAdvice ? "J’ai écouté" : "🗣️ J’ai répété"}</button>
           </div>
         )}
 
@@ -2104,8 +2116,14 @@ speech.volume = 1;
           </div>
         )}
 
+        {isReadInstruction(instructionText) && !readingStep && (
+          <div style={styles.actionRow}>
+            <button style={styles.btn} onClick={() => { setReadObserved(true); setFeedback("Bravo pour ton effort !"); }}>J’ai lu à voix haute</button>
+            <button style={styles.btnSecondary} onClick={() => { setReadObserved(false); setFeedback("Prends ton temps, tu peux relire."); }}>Je veux relire</button>
+          </div>
+        )}
         {!needsWriting && !readingStep && (
-          <button style={styles.btnSecondary} disabled={(isQuiz && quizChoice !== item.quiz.correct) || (isIntruder && !intruderSolved) || (isPassiveListening && !passiveRepeated)} onClick={next}>
+          <button style={styles.btnSecondary} disabled={(isQuiz && quizChoice !== item.quiz.correct) || (isIntruder && !intruderSolved) || (isPassiveListening && !passiveRepeated) || (isReadInstruction(instructionText) && !readObserved)} onClick={next}>
             Suivant →
           </button>
         )}
