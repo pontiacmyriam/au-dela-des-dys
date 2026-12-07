@@ -5,6 +5,7 @@ import { buildSimpleProgression } from "./curatedProgression";
 import { orderPedagogically } from "./pedagogicalOrder";
 import { assessSpelling } from "./spellingValidation";
 import { PROFILE_ROUTES, recommendRoute, buildProfileProgression } from "./profileProgression";
+import { HISTORY_KEY, loadHistory, appendOutcome, localDay, summarizeHistory } from "./learningHistory";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./App.css";
 
@@ -418,6 +419,12 @@ export default function App() {
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [helpLevel, setHelpLevel] = useState(0);
+  const [learningHistory, setLearningHistory] = useState(loadHistory);
+  const attemptRef = useRef({ errors: 0, aided: false, rereads: 0, done: false });
+  useEffect(() => {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(learningHistory)); } catch {}
+  }, [learningHistory]);
+  useEffect(() => { attemptRef.current = { errors: 0, aided: false, rereads: 0, done: false }; }, [currentFolder, index]);
 
   const [successWords, setSuccessWords] = useState(loadSuccessWords);
   const [feedback, setFeedback] = useState("");
@@ -702,7 +709,8 @@ export default function App() {
     robotSrc = "/robots/robot_think.png";
   }
 
-  function resetExerciseVisuals() {
+  function resetExerciseVisuals(keepDone = false) {
+    attemptRef.current = { errors: 0, aided: false, rereads: 0, done: keepDone };
     setQuizChoice(null);
     setIntruderSolved(false);
     setQuizAudioPlayed(false);
@@ -846,6 +854,8 @@ export default function App() {
     // A dictation measures written spelling, not just sound recognition.
     const spellingResult = assessSpelling(answer, expectedRaw);
     if (spellingResult === 'orthography_retry') {
+      attemptRef.current.errors += 1;
+      attemptRef.current.aided = true;
       setFeedback(`💚 Regarde l’orthographe de ${isPhrase ? 'la phrase' : 'ce mot'} : « ${expectedRaw} ». Réessaie à ton rythme.`);
       setRobotMood("think");
       return;
@@ -867,6 +877,7 @@ export default function App() {
       setReadingStep(true);
       setLastReadingChoice("");
     } else {
+      attemptRef.current.errors += 1;
       setFeedback("🙂 Essaie encore, tu vas y arriver");
       setRobotMood("think");
     }
@@ -875,6 +886,7 @@ export default function App() {
   function handleHelp() {
     if (!expectedRaw || readingStep) return;
 
+    attemptRef.current.aided = true;
     const nextLevel = helpLevel + 1;
     setHelpLevel(nextLevel);
 
@@ -884,9 +896,17 @@ export default function App() {
   }
 
   function next() {
-    resetExerciseVisuals();
-
-    if (!currentFolder) return;
+    if (!currentFolder || !item || !canAccessCurrentActivity || attemptRef.current.done) return;
+    const attempt = attemptRef.current;
+    attempt.done = true;
+    const kind = isQuiz ? "phonology" : needsWriting ? "spelling" :
+      isReadInstruction(instructionText) ? "reading" : isAdvice ? "advice" :
+      isPassiveListening ? "listening" : "other";
+    setLearningHistory(previous => appendOutcome(previous, {
+      folder: currentFolder, index, route: currentFolder === FREE_FOLDER_KEY ? freeRoute : "premium",
+      kind, aided: attempt.aided, errors: attempt.errors, rereads: attempt.rereads, day: localDay(),
+    }));
+    resetExerciseVisuals(true);
 
     if (index < items.length - 1) {
       const nextIndex = index + 1;
@@ -913,6 +933,7 @@ export default function App() {
   function handleReadingChoice(choice) {
     setLastReadingChoice(choice);
     if (choice === "difficult") {
+      attemptRef.current.rereads += 1;
       // A difficulty is not a validated acquisition. Allow a gentle retry.
       setFeedback("💚 Prends ton temps. Réécoute puis relis quand tu es prêt(e).");
       setRobotMood("think");
@@ -1497,6 +1518,39 @@ speech.volume = 1;
     );
   }
 
+  function renderParentHistory() {
+    const stats = summarizeHistory(learningHistory);
+    const labels = { phonology: "Reconnaissance des sons", spelling: "Orthographe", reading: "Lectures déclarées", listening: "Écoutes et répétitions déclarées", advice: "Conseils écoutés", other: "Autres activités" };
+    const hardest = stats.recurring[0]?.kind;
+    const recommended = hardest === "spelling" ? "Rejouer des dictées déjà accessibles, prendre le temps de vérifier les accents et les mots." :
+      hardest === "phonology" ? "Réécouter et refaire quelques jeux d’écoute déjà accessibles." :
+      hardest === "reading" || hardest === "listening" ? "Relire ou réécouter une activité courte déjà accessible, avec un adulte si nécessaire." :
+      "Continuer le parcours à son rythme et revenir sur les activités qui demandent des reprises.";
+    return (
+      <section className="parent-offer" aria-labelledby="parent-history-title">
+        <h2 id="parent-history-title">Suivi de l’entraînement</h2>
+        <p>Les observations ci-dessous sont conservées uniquement sur cet appareil (500 dernières activités terminées). Elles ne sont ni une mesure clinique ni une preuve de progrès scolaire.</p>
+        {!stats.total ? <p>Aucune activité enregistrée depuis l’activation du suivi. Les anciens résultats ne sont pas inventés.</p> : <>
+          <p><strong>{stats.total} activités terminées</strong> ({stats.unique} activités distinctes, reprises incluses dans le total).</p>
+          <ul>
+            <li>Réussites corrigées automatiquement sans indice : {stats.independent}</li>
+            <li>Réussites corrigées automatiquement avec indice ou modèle : {stats.withHelp}</li>
+            {Object.entries(stats.counts).filter(([k]) => k !== "other").map(([kind,count]) => <li key={kind}>{labels[kind]} : {count}</li>)}
+          </ul>
+          <h3>Difficultés à retravailler</h3>
+          {stats.recurring.length ? <ul>{stats.recurring.map(row => <li key={row.kind}>{labels[row.kind]} : {row.retries} reprises ou erreurs lors de {row.count} activités terminées.</li>)}</ul> : <p>Pas encore assez de reprises observées pour identifier une difficulté récurrente.</p>}
+          <h3>Observations au fil des séances</h3>
+          <ul>{stats.days.map(row => <li key={row.day}>{row.day.split("-").reverse().join("/")} : {row.completed} activités, {row.independent} réussites sans indice.</li>)}</ul>
+          <p>Les jours ne sont pas directement comparables si les exercices ou la durée diffèrent.</p>
+          <h3>Pour la prochaine séance</h3><p>{recommended}</p>
+          <button style={styles.btnSecondarySmall} onClick={() => {
+            if (window.confirm("Effacer uniquement le suivi local de l’entraînement ? Les activités débloquées restent conservées.")) setLearningHistory([]);
+          }}>Effacer ce suivi local</button>
+        </>}
+      </section>
+    );
+  }
+
   if (screen === "parents") {
     return renderAppShell(
       "parents",
@@ -1511,6 +1565,7 @@ speech.volume = 1;
           </button>
         </div>
 
+        {renderParentHistory()}
         <section className="parent-offer" aria-label="Abonnement Au-delà des Dys">
           <h2>Le parcours complet</h2>
           <p>Les 22 activités de découverte et le scanner de consignes sont accessibles sans abonnement. Le parcours supplémentaire de lecture et d’écriture est proposé à <strong>7,99 € par mois</strong>.</p>
@@ -2119,7 +2174,7 @@ speech.volume = 1;
         {isReadInstruction(instructionText) && !readingStep && (
           <div style={styles.actionRow}>
             <button style={styles.btn} onClick={() => { setReadObserved(true); setFeedback("Bravo pour ton effort !"); }}>J’ai lu à voix haute</button>
-            <button style={styles.btnSecondary} onClick={() => { setReadObserved(false); setFeedback("Prends ton temps, tu peux relire."); }}>Je veux relire</button>
+            <button style={styles.btnSecondary} onClick={() => { setReadObserved(false); attemptRef.current.rereads += 1; setFeedback("Prends ton temps, tu peux relire."); }}>Je veux relire</button>
           </div>
         )}
         {!needsWriting && !readingStep && (
