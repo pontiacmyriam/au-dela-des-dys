@@ -29,6 +29,8 @@ function analyticsQaSession() {
 function analyticsAllowed() {
   try {
     const consent = localStorage.getItem("cookieConsent");
+    // Stripe return URLs contain a session identifier: wait for normal verification and cleanup.
+    if (new URLSearchParams(window.location.search).has("session_id")) return false;
     return isProductionAnalyticsHost(window.location.hostname) && !analyticsQaSession() &&
       localStorage.getItem(ADULT_CONSENT_KEY) === "confirmed" &&
       (consent === "accepted" || consent === "analytics-granted");
@@ -567,15 +569,16 @@ export default function App() {
         if (cancelled) return;
         const active = result.active === true;
         setHasActiveSubscription(active);
-        if (active && checkoutSessionId) {
-          trackCommercialEvent("premium_access_verified");
-        }
         try {
           if (active) localStorage.setItem(PREMIUM_SESSION_STORAGE_KEY, sessionId);
           else if (checkoutSessionId) localStorage.removeItem(PREMIUM_SESSION_STORAGE_KEY);
         } catch {}
         if (checkoutSessionId) {
           window.history.replaceState({}, document.title, window.location.pathname);
+          if (analyticsAllowed()) {
+            enableGoogleAnalytics();
+            if (active) trackCommercialEvent("premium_access_verified");
+          }
         }
       })
       .catch(() => {
