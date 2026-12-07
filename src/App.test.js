@@ -6,6 +6,7 @@ import prototype from "../public/prototype_vfinal.json";
 // Vercel's production bundler resolves it correctly. No analytics side effect
 // is needed to test the application's UI.
 jest.mock("@vercel/speed-insights/react", () => ({ SpeedInsights: () => null }), { virtual: true });
+jest.mock("./commercialAnalytics", () => ({ ...jest.requireActual("./commercialAnalytics"), isProductionAnalyticsHost: () => true }));
 
 beforeEach(() => {
   localStorage.clear();
@@ -33,6 +34,7 @@ test.each([
   render(<App />);
 
   expect(await screen.findByRole("heading", { name: "Vos préférences de cookies" })).toBeInTheDocument();
+  if (storedValue === "accepted") fireEvent.click(screen.getByRole("checkbox", { name: /Je suis un adulte responsable/ }));
   fireEvent.click(screen.getByRole("button", { name: buttonName }));
 
   await waitFor(() => {
@@ -57,6 +59,7 @@ test("personnalise et autorise explicitement Google Analytics", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Personnaliser" }));
   expect(document.getElementById("google-analytics-script")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("checkbox", { name: /Mesure d’audience Google Analytics/ }));
+  fireEvent.click(screen.getByRole("checkbox", { name: /Je suis un adulte responsable/ }));
   fireEvent.click(screen.getByRole("button", { name: "Enregistrer mes choix" }));
 
   await waitFor(() => {
@@ -174,4 +177,28 @@ test("le suivi parental distingue une dictée avec correction et ne conserve pas
   const saved = localStorage.getItem("learningHistoryV1");
   expect(saved).not.toMatch(/ecole|école/);
   expect(JSON.parse(saved)).toHaveLength(1);
+});
+
+test("l'audience requiert une confirmation adulte et n'envoie qu'un jalon commercial", async () => {
+  localStorage.setItem("cookieConsent","accepted");
+  localStorage.setItem("avatar","girl");
+  localStorage.setItem("freeLearningRoute","spelling");
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  const consent = await screen.findByRole("button",{name:"Tout accepter"});
+  expect(consent).toBeDisabled();
+  expect(document.getElementById("google-analytics-script")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("checkbox",{name:/Je suis un adulte responsable/}));
+  fireEvent.click(consent);
+  fireEvent.click(await screen.findByRole("button",{name:"👂 Reprendre mon entraînement"}));
+  await waitFor(() => {
+    const events=window.dataLayer.filter(x=>x[0]==="event").map(x=>x[1]);
+    expect(events).toContain("free_trial_started");
+    expect(events.filter(name=>name==="free_trial_started")).toHaveLength(1);
+  });
+  const payload=Array.from(window.dataLayer).filter(x=>x[0]==="event").map(x=>Array.from(x));
+  expect(JSON.stringify(payload)).not.toMatch(/spelling|premiers_sons|école|session_id/);
+  fireEvent.click(screen.getByRole("button",{name:"Gérer mes cookies"}));
+  fireEvent.click(screen.getByRole("button",{name:"Refuser les non essentiels"}));
+  expect(localStorage.getItem("commercialTrialMetricsV1")).toBeNull();
 });

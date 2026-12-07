@@ -6,6 +6,7 @@ import { orderPedagogically } from "./pedagogicalOrder";
 import { assessSpelling } from "./spellingValidation";
 import { PROFILE_ROUTES, recommendRoute, buildProfileProgression } from "./profileProgression";
 import { HISTORY_KEY, loadHistory, appendOutcome, localDay, summarizeHistory } from "./learningHistory";
+import { COMMERCIAL_STATE_KEY, ADULT_CONSENT_KEY, isCommercialEvent, isProductionAnalyticsHost, cleanPageLocation, cleanReferrer, advanceTrialMetrics } from "./commercialAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./App.css";
 
@@ -16,14 +17,40 @@ function googleTag() {
   window.dataLayer.push(arguments);
 }
 
-function trackCommercialEvent(eventName, parameters = {}) {
-  // Do not collect children's answers, identities, or activity text.
-  // Analytics events are emitted only after explicit analytics consent.
+function analyticsQaSession() {
+  const params = new URLSearchParams(window.location.search);
+  try {
+    if (params.get("qa") === "1" || params.get("audit") === "1") sessionStorage.setItem("qaAnalyticsSession", "1");
+    if (params.get("qa") === "0") sessionStorage.removeItem("qaAnalyticsSession");
+    return sessionStorage.getItem("qaAnalyticsSession") === "1";
+  } catch { return params.get("qa") === "1" || params.get("audit") === "1"; }
+}
+
+function analyticsAllowed() {
   try {
     const consent = localStorage.getItem("cookieConsent");
-    if (consent !== "accepted" && consent !== "analytics-granted") return;
-    if (!window.__auDelaDesDysGaConfigured) return;
-    googleTag("event", eventName, parameters);
+    return isProductionAnalyticsHost(window.location.hostname) && !analyticsQaSession() &&
+      localStorage.getItem(ADULT_CONSENT_KEY) === "confirmed" &&
+      (consent === "accepted" || consent === "analytics-granted");
+  } catch { return false; }
+}
+
+function trackCommercialEvent(eventName) {
+  // Allowlisted events only: never include profile, response, exercise or user identifiers.
+  if (!isCommercialEvent(eventName) || !analyticsAllowed() || !window.__auDelaDesDysGaConfigured) return;
+  googleTag("event", eventName, {
+    page_location: cleanPageLocation(window.location.href),
+    page_referrer: cleanReferrer(document.referrer),
+  });
+}
+
+function recordTrialMetrics(type, index, alreadyCompleted = false) {
+  if (!analyticsAllowed() || !window.__auDelaDesDysGaConfigured) return;
+  try {
+    const previous = JSON.parse(localStorage.getItem(COMMERCIAL_STATE_KEY) || "null");
+    const {state, events} = advanceTrialMetrics(previous, {type,index,now:Date.now(),alreadyCompleted});
+    localStorage.setItem(COMMERCIAL_STATE_KEY, JSON.stringify(state));
+    events.forEach(trackCommercialEvent);
   } catch {}
 }
 
@@ -37,6 +64,8 @@ function setGoogleConsent(analyticsStorage) {
 }
 
 function enableGoogleAnalytics() {
+  if (!analyticsAllowed()) return;
+  window["ga-disable-" + GA_MEASUREMENT_ID] = false;
   setGoogleConsent("granted");
   if (!document.getElementById("google-analytics-script")) {
     const script = document.createElement("script");
@@ -50,12 +79,17 @@ function enableGoogleAnalytics() {
     googleTag("config", GA_MEASUREMENT_ID, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      send_page_view: false,
+      page_location: cleanPageLocation(window.location.href),
+      page_referrer: cleanReferrer(document.referrer),
     });
     window.__auDelaDesDysGaConfigured = true;
+    googleTag("event", "page_view", {page_location: cleanPageLocation(window.location.href), page_referrer: cleanReferrer(document.referrer)});
   }
 }
 
 function disableGoogleAnalytics() {
+  window["ga-disable-" + GA_MEASUREMENT_ID] = true;
   setGoogleConsent("denied");
   document.cookie.split(";").forEach((cookie) => {
     const name = cookie.split("=")[0].trim();
@@ -455,12 +489,17 @@ export default function App() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [cookieChoice, setCookieChoice] = useState(() => {
     try {
-      return localStorage.getItem("cookieConsent");
+      const previous = localStorage.getItem("cookieConsent");
+      if ((previous === "accepted" || previous === "analytics-granted") && localStorage.getItem(ADULT_CONSENT_KEY) !== "confirmed") return null;
+      return previous;
     } catch {
       return null;
     }
   });
   const [showCookiePreferences, setShowCookiePreferences] = useState(false);
+  const [adultAnalyticsConfirmed, setAdultAnalyticsConfirmed] = useState(() => {
+    try {return localStorage.getItem(ADULT_CONSENT_KEY) === "confirmed";} catch {return false;}
+  });
   const [customAnalyticsAllowed, setCustomAnalyticsAllowed] = useState(false);
   const [showCookieCustomization, setShowCookieCustomization] = useState(false);
   const [avatar, setAvatar] = useState(localStorage.getItem("avatar") || null);
@@ -500,7 +539,7 @@ export default function App() {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    if (cookieChoice === "accepted" || cookieChoice === "analytics-granted") {
+    if ((cookieChoice === "accepted" || cookieChoice === "analytics-granted") && analyticsAllowed()) {
       enableGoogleAnalytics();
     } else {
       disableGoogleAnalytics();
@@ -529,7 +568,7 @@ export default function App() {
         const active = result.active === true;
         setHasActiveSubscription(active);
         if (active && checkoutSessionId) {
-          trackCommercialEvent("premium_access_verified", { method: "stripe" });
+          trackCommercialEvent("premium_access_verified");
         }
         try {
           if (active) localStorage.setItem(PREMIUM_SESSION_STORAGE_KEY, sessionId);
@@ -655,10 +694,18 @@ export default function App() {
     }
     const key = `${currentFolder}:${index}`;
     if (lastPaywallViewRef.current !== key) {
-      trackCommercialEvent("premium_offer_view", { location: "exercise" });
+      trackCommercialEvent("premium_offer_view");
       lastPaywallViewRef.current = key;
     }
   }, [screen, item, canAccessCurrentActivity, currentFolder, index]);
+  useEffect(() => {
+    if (screen === "exercise" && currentFolder === FREE_FOLDER_KEY && item && canAccessCurrentActivity) {
+      recordTrialMetrics("open", index, completedFolders.includes(FREE_FOLDER_KEY));
+    }
+  }, [screen, currentFolder, index, item, canAccessCurrentActivity, completedFolders, cookieChoice]);
+  useEffect(() => {
+    if (screen === "parents" && !hasActiveSubscription) trackCommercialEvent("parent_offer_view");
+  }, [screen, hasActiveSubscription, cookieChoice]);
   const instructionText = item ? item.texte || "" : "";
 
   const needsWriting = isWriteInstruction(instructionText);
@@ -728,7 +775,7 @@ export default function App() {
 
   function selectFolder(folderKey) {
     if (!freeRoute && folderKey === FREE_FOLDER_KEY) { setScreen("profile"); return; }
-    trackCommercialEvent("exercise_open", { folder: folderKey });
+    trackCommercialEvent("exercise_open");
     setCurrentFolder(folderKey);
     setScreen("exercise");
     resetExerciseVisuals();
@@ -749,7 +796,7 @@ export default function App() {
   }
 
   function handleSubscribe() {
-    trackCommercialEvent("subscribe_click", { location: screen });
+    trackCommercialEvent("subscribe_click");
     setTermsAccepted(false);
     setShowCheckoutConsent(true);
   }
@@ -770,7 +817,7 @@ export default function App() {
       }
 
       if (data.url) {
-        trackCommercialEvent("begin_checkout", { method: "stripe" });
+        trackCommercialEvent("begin_checkout");
         window.location.href = data.url;
       } else {
         alert("Impossible d’ouvrir le paiement pour le moment.");
@@ -782,8 +829,16 @@ export default function App() {
   }
 
   function saveCookieChoice(choice) {
+    const granted = choice === "accepted" || choice === "analytics-granted";
+    if (granted && !adultAnalyticsConfirmed) return;
     try {
       localStorage.setItem("cookieConsent", choice);
+      if (granted) localStorage.setItem(ADULT_CONSENT_KEY, "confirmed");
+      else {
+        localStorage.removeItem(ADULT_CONSENT_KEY);
+        localStorage.removeItem(COMMERCIAL_STATE_KEY);
+        setAdultAnalyticsConfirmed(false);
+      }
     } catch {}
     setCookieChoice(choice);
     setShowCookiePreferences(false);
@@ -906,6 +961,7 @@ export default function App() {
       folder: currentFolder, index, route: currentFolder === FREE_FOLDER_KEY ? freeRoute : "premium",
       kind, aided: attempt.aided, errors: attempt.errors, rereads: attempt.rereads, day: localDay(),
     }));
+    if (currentFolder === FREE_FOLDER_KEY) recordTrialMetrics("complete", index);
     resetExerciseVisuals(true);
 
     if (index < items.length - 1) {
@@ -1167,8 +1223,9 @@ speech.volume = 1;
     return (
       <section style={styles.cookieBanner} role="dialog" aria-modal="true" aria-labelledby="cookie-title">
         <h2 id="cookie-title" style={{ marginTop: 0 }}>Vos préférences de cookies</h2>
-        <p>Le stockage nécessaire au fonctionnement reste actif. Google Analytics est chargé uniquement avec votre accord.</p>
+        <p>Le stockage nécessaire au fonctionnement reste actif. La mesure d’audience est facultative et ne doit être autorisée que par un adulte responsable. Elle mesure les étapes globales de découverte, pas les réponses de l’enfant.</p>
         <p><a href="/politique-cookies/">Consulter la Politique de cookies</a></p>
+        <label style={styles.consentLabel}><input type="checkbox" checked={adultAnalyticsConfirmed} onChange={event => setAdultAnalyticsConfirmed(event.target.checked)} /><span>Je suis un adulte responsable et j’autorise la mesure d’audience.</span></label>
         {showCookieCustomization ? (
           <>
             <p><strong>Cookies nécessaires</strong> — toujours actifs pour mémoriser vos choix et assurer le service.</p>
@@ -1178,7 +1235,7 @@ speech.volume = 1;
             </label>
             <div style={styles.cookieActions}>
               <button style={styles.btnSecondarySmall} onClick={() => setShowCookieCustomization(false)}>Retour</button>
-              <button style={styles.btnSecondarySmall} onClick={() => saveCookieChoice(customAnalyticsAllowed ? "analytics-granted" : "analytics-denied")}>Enregistrer mes choix</button>
+              <button style={styles.btnSecondarySmall} disabled={customAnalyticsAllowed && !adultAnalyticsConfirmed} onClick={() => saveCookieChoice(customAnalyticsAllowed ? "analytics-granted" : "analytics-denied")}>Enregistrer mes choix</button>
             </div>
           </>
         ) : (
@@ -1188,7 +1245,7 @@ speech.volume = 1;
               setCustomAnalyticsAllowed(cookieChoice === "accepted" || cookieChoice === "analytics-granted");
               setShowCookieCustomization(true);
             }}>Personnaliser</button>
-            <button style={styles.btnSecondarySmall} onClick={() => saveCookieChoice("accepted")}>Tout accepter</button>
+            <button style={styles.btnSecondarySmall} disabled={!adultAnalyticsConfirmed} onClick={() => saveCookieChoice("accepted")}>Tout accepter</button>
           </div>
         )}
       </section>
