@@ -1,31 +1,26 @@
+// Orthographic success must retain accents, apostrophes, hyphens and word
+// boundaries. Case, whitespace around the text and final punctuation are
+// not the focus of these existing dictations.
 export function normalizeSpelling(value) {
-  return (value || '')
-    .toString().trim().toLowerCase().normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[’']/g, ' ')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ').trim();
+  return String(value ?? '').normalize('NFC').trim().toLocaleLowerCase('fr')
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, ' ')
+    .replace(/\s*[.!?]+$/u, '').trim();
 }
 
 export function matchesSpelling(answer, expected) {
-  if (!normalizeSpelling(answer) || !normalizeSpelling(expected)) return false;
-  return normalizeSpelling(answer) === normalizeSpelling(expected);
+  const given = normalizeSpelling(answer);
+  const target = normalizeSpelling(expected);
+  return Boolean(given && target && given === target);
 }
 
-// This is a phonological learning activity, not an orthography examination.
-// Only familiar, reasonably unambiguous French grapheme equivalents are
-// folded here. Do not accept arbitrary one-letter edits (chat != rat).
-function phonologicalKey(word) {
-  return normalizeSpelling(word)
+// Approximation is a feedback category, never a successful dictation.
+// The key is deliberately conservative and is not a phonetic transcriber.
+function possibleSoundKey(value) {
+  return normalizeSpelling(value)
     .replace(/ph/g, 'f')
-    .replace(/eaux?(?=$|\s)/g, 'o')
     .replace(/eau/g, 'o')
-    .replace(/au/g, 'o')
-    .replace(/qu/g, 'k')
-    .replace(/ck/g, 'k')
-    .replace(/c(?=[aou])/g, 'k')
-    .replace(/ss/g, 's')
-    .replace(/e$/g, '');
+    .replace(/au/g, 'o');
 }
 
 export function assessSpelling(answer, expected) {
@@ -33,13 +28,9 @@ export function assessSpelling(answer, expected) {
   const target = normalizeSpelling(expected);
   if (!given || !target) return 'retry';
   if (given === target) return 'correct';
-
-  const givenWords = given.split(' ');
-  const targetWords = target.split(' ');
-  if (givenWords.length !== targetWords.length) return 'retry';
-  if (givenWords.every((word, i) => phonologicalKey(word) === phonologicalKey(targetWords[i]))) {
-    return 'phonologically_correct';
-  }
+  if (possibleSoundKey(given) === possibleSoundKey(target)) return 'orthography_retry';
+  const stripAccents = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (stripAccents(given) === stripAccents(target)) return 'orthography_retry';
   return 'retry';
 }
 

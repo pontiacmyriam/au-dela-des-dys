@@ -1,6 +1,28 @@
+// Balance correct positions in shuffled groups of three. Build once per
+// folder (memoized by App), so answers never move while the child is working.
+export function mixQuizChoices(activities, random = Math.random) {
+  const shuffle = (values) => {
+    const copy = [...values];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  let slots = [];
+  return activities.map((activity) => {
+    if (!activity.quiz) return activity;
+    const { correct, choices } = activity.quiz;
+    if (!slots.length) slots = shuffle([0, 1, 2]);
+    const ordered = shuffle(choices.filter(choice => choice !== correct));
+    ordered.splice(slots.shift(), 0, correct);
+    return { ...activity, quiz: { ...activity.quiz, choices: ordered } };
+  });
+}
+
 // Parcours pilote : réutilise uniquement des enregistrements existants,
 // sans modifier le mot entendu. Validation orthophonique encore nécessaire.
-export function buildIntroProgression(data) {
+export function buildIntroProgression(data, random = Math.random) {
   function from(folder, texte, quiz) {
     const source = data?.[folder]?.find((item) => item.texte === texte);
     if (!source) throw new Error(`Activité audio introuvable : ${folder}/${texte}`);
@@ -26,7 +48,7 @@ export function buildIntroProgression(data) {
     choices: [correct, ...others],
   });
 
-  return [
+  return mixQuizChoices([
     sound('premiers_sons', 'a a a a', 'a', ['o', 'u']),
     sound('premiers_sons', 'o o o o', 'o', ['a', 'u']),
     sound('premiers_sons', 'u u u u', 'u', ['a', 'o']),
@@ -50,13 +72,13 @@ export function buildIntroProgression(data) {
     generatedWord('ami', false),
     generatedWord('midi', true),
     generatedWord('midi', false),
-  ];
+  ], random);
 }
 
 // Second stage: consolidate already acquired correspondences before introducing
 // context-sensitive spellings (c/g), silent endings or long sentences. The
 // single-syllable recordings are shared with the introductory stage.
-export function buildSimpleProgression(data) {
+export function buildSimpleProgression(data, random = Math.random) {
   const listening = (folder, sourceText, syllable, distractors) => {
     const source = data?.[folder]?.find((entry) => entry.texte === sourceText);
     if (!source) throw new Error(`Missing audio for ${folder}/${sourceText}`);
@@ -80,7 +102,7 @@ export function buildSimpleProgression(data) {
     } } : {}),
   });
 
-  return [
+  return mixQuizChoices([
     listening('sons_simples', 'ma me mi mo mu', 'mi', ['li', 'ri']),
     listening('sons_simples', 'pa pe pi po pu', 'po', ['so', 'mo']),
     listening('sons_avances', 'la le li lo lu', 'lu', ['nu', 'ru']),
@@ -94,5 +116,5 @@ export function buildSimpleProgression(data) {
     word('papa'), word('papa', true),
     word('ami'), word('ami', true),
     word('midi'), word('midi', true),
-  ];
+  ], random);
 }

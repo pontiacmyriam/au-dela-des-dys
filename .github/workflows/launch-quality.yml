@@ -2,6 +2,8 @@ name: Launch quality
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   quality:
@@ -13,4 +15,6 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run qa:launch
+      - run: node --test tests/*.test.js
+      - run: CI=true npm test -- --watchAll=false --runInBand
       - run: npm run build
