@@ -155,3 +155,23 @@ test("la lecture à voix haute demande une auto-observation avant de continuer",
   fireEvent.click(screen.getByRole("button",{name:"J’ai lu à voix haute"}));
   expect(next).toBeEnabled();
 });
+
+test("le suivi parental distingue une dictée avec correction et ne conserve pas la réponse", async () => {
+  localStorage.setItem("cookieConsent","refused");
+  localStorage.setItem("avatar","girl");
+  localStorage.setItem("freeLearningRoute","spelling");
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button",{name:"👂 Reprendre mon entraînement"}));
+  fireEvent.change(await screen.findByRole("textbox",{name:"Réponse à l’exercice"}),{target:{value:"ecole"}});
+  fireEvent.click(screen.getByRole("button",{name:"✅ Valider"}));
+  fireEvent.change(screen.getByRole("textbox",{name:"Réponse à l’exercice"}),{target:{value:"école"}});
+  fireEvent.click(screen.getByRole("button",{name:"✅ Valider"}));
+  fireEvent.click(screen.getByRole("button",{name:"👍 J’ai réussi"}));
+  await waitFor(() => expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","2"));
+  fireEvent.click(screen.getByRole("button",{name:"👨‍👩‍👧 Espace Parents"}));
+  expect(screen.getByRole("region",{name:"Suivi de l’entraînement"})).toHaveTextContent("Réussites corrigées automatiquement avec indice ou modèle : 1");
+  const saved = localStorage.getItem("learningHistoryV1");
+  expect(saved).not.toMatch(/ecole|école/);
+  expect(JSON.parse(saved)).toHaveLength(1);
+});
