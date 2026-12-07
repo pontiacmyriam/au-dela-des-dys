@@ -684,3 +684,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .island-travel-animation img, .island-robot-marker { animation: none !important; }
 }
+
+/* Keep subscription details in the adult area and the exercise in view on a phone. */
+.parent-offer { margin: 0 0 20px; padding: 18px; border: 1px solid #d7e7e4; border-radius: 20px; background: #f4fcfa; }
+.parent-offer h2 { margin-top: 0; }
+@media (max-width: 760px) {
+  .learning-frame > main { order: -1; }
+  .learning-frame > aside { order: 1; }
+  .learning-frame main input, .learning-frame main select, .learning-frame main textarea {
+    max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  .learning-frame main button, .learning-frame main label { overflow-wrap: anywhere; }
+  .learning-frame main div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+}

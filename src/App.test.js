@@ -124,3 +124,34 @@ test("préserve les anciens parcours et ne remplace pas leurs index", async () =
   expect(await screen.findByRole("region",{name:"Jeu d'écoute"})).toBeInTheDocument();
   expect(document.querySelector("audio")).toHaveAttribute("src","/assets/audio/quiz/o.mp3");
 });
+
+test("garde le scanner gratuit et l'offre uniquement dans l'espace parent", async () => {
+  localStorage.setItem("cookieConsent","refused");
+  localStorage.setItem("avatar","girl");
+  localStorage.setItem("progressByFolder",JSON.stringify({sons_simples:0}));
+  localStorage.setItem("progress",JSON.stringify({folder:"sons_simples",index:0}));
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button",{name:"👂 Reprendre mon entraînement"}));
+  expect(await screen.findByRole("button",{name:"Voir avec un parent"})).toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:/S’abonner|7,99 €/})).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:"Voir avec un parent"}));
+  expect(screen.getByRole("region",{name:"Abonnement Au-delà des Dys"})).toHaveTextContent("7,99 € par mois");
+  fireEvent.click(screen.getByRole("button",{name:"📷 Scanner un exercice"}));
+  expect(screen.getByText(/Le scanner est accessible sans abonnement/)).toBeInTheDocument();
+  expect(screen.queryByRole("region",{name:"Abonnement Au-delà des Dys"})).not.toBeInTheDocument();
+});
+test("la lecture à voix haute demande une auto-observation avant de continuer", async () => {
+  localStorage.setItem("cookieConsent","refused");
+  localStorage.setItem("avatar","girl");
+  localStorage.setItem("freeLearningRoute","reading");
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button",{name:"👂 Reprendre mon entraînement"}));
+  const next = await screen.findByRole("button",{name:"Suivant →"});
+  expect(next).toBeDisabled();
+  fireEvent.click(screen.getByRole("button",{name:"Je veux relire"}));
+  expect(next).toBeDisabled();
+  fireEvent.click(screen.getByRole("button",{name:"J’ai lu à voix haute"}));
+  expect(next).toBeEnabled();
+});
