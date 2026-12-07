@@ -818,20 +818,17 @@ export default function App() {
       return;
     }
 
-    // Reward phonological progress; spelling variants are not a failure.
+    // A dictation measures written spelling, not just sound recognition.
     const spellingResult = assessSpelling(answer, expectedRaw);
-    const isCorrect = spellingResult !== 'retry';
+    if (spellingResult === 'orthography_retry') {
+      setFeedback(`💚 Regarde l’orthographe de ${isPhrase ? 'la phrase' : 'ce mot'} : « ${expectedRaw} ». Réessaie à ton rythme.`);
+      setRobotMood("think");
+      return;
+    }
 
-    if (isCorrect) {
+    if (spellingResult === 'correct') {
       const msg = encouragements[Math.floor(Math.random() * encouragements.length)];
-      // Uppercase alone is never a reason to correct. A different spelling,
-      // including a missing accent, receives a gentle visual model.
-      const showSpellingModel = answer.trim().toLocaleLowerCase('fr') !==
-        expectedRaw.trim().toLocaleLowerCase('fr');
-
-      setFeedback(showSpellingModel
-        ? `🌟 Bravo ! Tu as bien reconnu les sons ! ${isPhrase ? 'La phrase s’écrit' : 'Le mot s’écrit'} comme ceci : « ${expectedRaw} ». 💚 Continue, tu progresses !`
-        : msg);
+      setFeedback(msg);
       setRobotMood("happy");
       setShowStar(true);
 
@@ -1482,9 +1479,9 @@ speech.volume = 1;
             Le bouton d’écoute permet de réécouter autant de fois que nécessaire. Le bouton “Je ne sais pas” aide l’enfant sans lui donner directement toute la réponse. Après validation, l’étape de lecture à voix haute renforce le lien entre ce qui est entendu, écrit et lu.
           </p>
 
-          <h2>Une validation tolérante</h2>
+          <h2>La reconnaissance des sons et l’orthographe</h2>
           <p>
-            La validation accepte certaines différences d’espaces ou d’apostrophes afin de ne pas bloquer l’enfant pour une simple variation de saisie. L’objectif est de soutenir la compréhension phonologique avant de viser une écriture parfaitement normalisée.
+            Les jeux d’écoute travaillent la reconnaissance des sons. Les dictées demandent l’orthographe du mot ou de la phrase, accents et séparations compris. Une réponse proche est encouragée et corrigée sans être comptée comme une réussite : l’enfant peut réessayer avec les aides.
           </p>
 
           <h2>Scanner un exercice</h2>
@@ -1983,6 +1980,9 @@ speech.volume = 1;
           <>
             <input
               aria-label="Réponse à l’exercice"
+              spellCheck={false}
+              autoCorrect="off"
+              autoCapitalize="none"
               style={{
                 ...styles.inputFinal,
                 ...(readingStep ? styles.inputSuccess : {}),
