@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "./App";
+import prototype from "../public/prototype_vfinal.json";
 
 // Jest's legacy resolver cannot load this subpath's package exports, while
 // Vercel's production bundler resolves it correctly. No analytics side effect
@@ -84,4 +85,42 @@ test("affiche les liens juridiques dès la première visite", async () => {
   expect(screen.getByRole("link", { name: "CGU" })).toHaveAttribute("href", "/cgu/");
   expect(screen.getByRole("link", { name: "CGV" })).toHaveAttribute("href", "/cgv/");
   expect(screen.getByRole("link", { name: "Cookies" })).toHaveAttribute("href", "/politique-cookies/");
+});
+
+test("oriente un nouveau profil collège vers les dictées sans changer le nombre gratuit", async () => {
+  localStorage.setItem("cookieConsent","refused");
+  localStorage.setItem("avatar","girl");
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button",{name:/Choisir mon parcours et commencer/}));
+  expect(screen.getByRole("heading",{name:"Choisissons ton parcours"})).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Niveau scolaire"),{target:{value:"college"}});
+  fireEvent.change(screen.getByLabelText("Ce que tu souhaites travailler"),{target:{value:"spelling"}});
+  fireEvent.change(document.getElementById("reading-observation"),{target:{value:"alone"}});
+  fireEvent.change(document.getElementById("writing-observation"),{target:{value:"help"}});
+  expect(screen.getByRole("status")).toHaveTextContent("Orthographe et dictées");
+  fireEvent.click(screen.getByRole("button",{name:"Choisir ce parcours"}));
+  expect(localStorage.getItem("freeLearningRoute")).toBe("spelling");
+  fireEvent.click(screen.getByRole("button",{name:/🚀 Reprendre mon entraînement/}));
+  expect(await screen.findByRole("textbox",{name:"Réponse à l’exercice"})).toBeInTheDocument();
+  expect(document.querySelector("audio")).toHaveAttribute("src","/assets/audio/voyelles/voyelles_020.mp3");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax","22");
+  fireEvent.change(screen.getByRole("textbox",{name:"Réponse à l’exercice"}),{target:{value:"ecole"}});
+  fireEvent.click(screen.getByRole("button",{name:"✅ Valider"}));
+  expect(screen.getByRole("textbox",{name:"Réponse à l’exercice"})).not.toBeDisabled();
+  expect(screen.queryByRole("button",{name:"👍 J’ai réussi"})).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("textbox",{name:"Réponse à l’exercice"}),{target:{value:"école"}});
+  fireEvent.click(screen.getByRole("button",{name:"✅ Valider"}));
+  expect(screen.getByRole("button",{name:"👍 J’ai réussi"})).toBeInTheDocument();
+});
+test("préserve les anciens parcours et ne remplace pas leurs index", async () => {
+  localStorage.setItem("cookieConsent","refused");
+  localStorage.setItem("avatar","girl");
+  localStorage.setItem("progressByFolder",JSON.stringify({premiers_sons:1}));
+  localStorage.setItem("progress",JSON.stringify({folder:"premiers_sons",index:1}));
+  global.fetch.mockImplementation(() => Promise.resolve({ok:true,json:()=>Promise.resolve(prototype)}));
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button",{name:/🚀 Reprendre mon entraînement/}));
+  expect(await screen.findByRole("region",{name:"Jeu d'écoute"})).toBeInTheDocument();
+  expect(document.querySelector("audio")).toHaveAttribute("src","/assets/audio/quiz/o.mp3");
 });

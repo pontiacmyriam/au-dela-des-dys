@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Tesseract from "tesseract.js";
 import { assessOCRQuality } from "./ocrQuality";
-import { buildIntroProgression, buildSimpleProgression } from "./curatedProgression";
+import { buildSimpleProgression } from "./curatedProgression";
 import { orderPedagogically } from "./pedagogicalOrder";
 import { assessSpelling } from "./spellingValidation";
+import { PROFILE_ROUTES, recommendRoute, buildProfileProgression } from "./profileProgression";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./App.css";
 
@@ -424,6 +425,25 @@ export default function App() {
   const [showStar, setShowStar] = useState(false);
 
   const [screen, setScreen] = useState("home");
+  const [freeRoute, setFreeRoute] = useState(() => {
+    try {
+      const saved = localStorage.getItem("freeLearningRoute");
+      if (PROFILE_ROUTES.includes(saved)) return saved;
+      // Existing progress cannot be reinterpreted as another activity sequence.
+      if (localStorage.getItem("progress") || loadSavedFolder() || Object.keys(loadProgressMap() || {}).length ||
+          loadCompletedFolders().length || loadSuccessWords().length) return "foundations";
+    } catch {}
+    return null;
+  });
+  const [profileDraft, setProfileDraft] = useState({ level: "", focus: "", reading: "", writing: "" });
+  const updateProfile = (key, value) => setProfileDraft(previous => ({ ...previous, [key]: value }));
+  function finishProfile(route) {
+    if (freeRoute) return;
+    try { localStorage.setItem("freeLearningRoute", route); } catch {}
+    setFreeRoute(route);
+    setProfileDraft({ level: "", focus: "", reading: "", writing: "" });
+    setScreen("home");
+  }
   const [showCheckoutConsent, setShowCheckoutConsent] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [cookieChoice, setCookieChoice] = useState(() => {
@@ -592,12 +612,12 @@ export default function App() {
   const items = useMemo(() => {
     if (!data || !currentFolder) return [];
     const folderItems = currentFolder === FREE_FOLDER_KEY
-      ? buildIntroProgression(data)
+      ? buildProfileProgression(data, freeRoute)
       : currentFolder === "sons_simples"
         ? buildSimpleProgression(data)
         : orderPedagogically(currentFolder, data[currentFolder] || []);
     return Array.isArray(folderItems) ? folderItems : [];
-  }, [data, currentFolder]);
+  }, [data, currentFolder, freeRoute]);
 
   const unlockedFolders = useMemo(() => {
     if (!folders.length) return [];
@@ -696,6 +716,7 @@ export default function App() {
   }
 
   function selectFolder(folderKey) {
+    if (!freeRoute && folderKey === FREE_FOLDER_KEY) { setScreen("profile"); return; }
     trackCommercialEvent("exercise_open", { folder: folderKey });
     setCurrentFolder(folderKey);
     setScreen("exercise");
@@ -760,6 +781,7 @@ export default function App() {
 
   function startTraining() {
     if (!folders.length) return;
+    if (!freeRoute) { setScreen("profile"); return; }
 
     try {
       const saved = JSON.parse(localStorage.getItem("progress"));
@@ -1360,6 +1382,43 @@ speech.volume = 1;
     );
   }
 
+  if (screen === "profile" && !freeRoute) {
+    const ready = Object.values(profileDraft).every(Boolean);
+    return renderAppShell("home",
+      <section style={styles.contentCard} aria-labelledby="profile-title">
+        <h1 id="profile-title">Choisissons ton parcours</h1>
+        <p>À faire avec un adulte, sans chronomètre. Cette courte observation aide à adapter les 22 activités gratuites ; ce n’est pas un bilan diagnostique.</p>
+        <form onSubmit={(event) => { event.preventDefault(); if (ready) finishProfile(recommendRoute(profileDraft)); }}>
+          <label htmlFor="learning-level"><strong>Niveau scolaire</strong></label>
+          <select id="learning-level" value={profileDraft.level} onChange={e => updateProfile("level", e.target.value)} required style={{ ...styles.inputFinal, margin: "8px 0 20px" }}>
+            <option value="">Choisir</option><option value="cp-ce1">CP – CE1</option><option value="ce2-cm2">CE2 – CM2</option><option value="college">Collège ou au-delà</option>
+          </select>
+          <label htmlFor="learning-focus"><strong>Ce que tu souhaites travailler</strong></label>
+          <select id="learning-focus" value={profileDraft.focus} onChange={e => updateProfile("focus", e.target.value)} required style={{ ...styles.inputFinal, margin: "8px 0 20px" }}>
+            <option value="">Choisir</option><option value="sounds">Les sons et les syllabes</option><option value="reading">La lecture</option><option value="spelling">L’orthographe</option><option value="both">La lecture et l’orthographe</option>
+          </select>
+          <p><strong>1. Lecture :</strong> l’enfant lit à voix haute : « Un enfant lit son livre. »</p>
+          <label htmlFor="reading-observation">Comment cela s’est-il passé ?</label>
+          <select id="reading-observation" value={profileDraft.reading} onChange={e => updateProfile("reading", e.target.value)} required style={{ ...styles.inputFinal, margin: "8px 0 20px" }}>
+            <option value="">Choisir</option><option value="alone">Sans aide</option><option value="help">Avec aide</option><option value="not-yet">Pas encore</option>
+          </select>
+          <p><strong>2. Écriture :</strong> l’adulte dicte le mot « forêt » sans montrer l’écran à l’enfant ; l’enfant l’écrit sur papier. L’adulte vérifie aussi l’accent.</p>
+          <label htmlFor="writing-observation">Comment cela s’est-il passé ?</label>
+          <select id="writing-observation" value={profileDraft.writing} onChange={e => updateProfile("writing", e.target.value)} required style={{ ...styles.inputFinal, margin: "8px 0 20px" }}>
+            <option value="">Choisir</option><option value="alone">Sans aide, orthographe exacte</option><option value="help">Avec aide ou une erreur</option><option value="not-yet">Pas encore</option>
+          </select>
+          {ready && <p role="status"><strong>Parcours conseillé :</strong> {({foundations:"Sons et syllabes", reading:"Lecture progressive", spelling:"Orthographe et dictées"})[recommendRoute(profileDraft)]}. Aucun diagnostic n’est établi.</p>}
+          <div style={styles.actionRow}>
+            <button style={styles.btn} type="submit" disabled={!ready}>Choisir ce parcours</button>
+            <button style={styles.btnSecondary} type="button" onClick={() => finishProfile("foundations")}>Commencer par les bases</button>
+          </div>
+        </form>
+        <p>Seul le parcours choisi est mémorisé sur cet appareil. Les observations ne sont ni enregistrées ni envoyées.</p>
+        <button style={styles.btnSecondarySmall} onClick={() => setScreen("home")}>← Retour</button>
+      </section>
+    );
+  }
+
   if (screen === "words") {
     return renderAppShell(
       "words",
@@ -1752,7 +1811,7 @@ speech.volume = 1;
           </div>
 
           <button style={styles.btn} onClick={startTraining}>
-            🚀 Reprendre mon entraînement
+            {freeRoute ? "🚀 Reprendre mon entraînement" : "🚀 Choisir mon parcours et commencer"}
           </button>
 
           <section className="island-adventure" aria-labelledby="island-map-title">
