@@ -664,7 +664,7 @@ export default function App() {
   const [quizAudioPlayed, setQuizAudioPlayed] = useState(false);
   const [passiveRepeated, setPassiveRepeated] = useState(false);
   const [readObserved, setReadObserved] = useState(false);
-  const isAdvice = isPassiveListening && /^Écoute bien le mot avant de l[’\']écrire/i.test(instructionText);
+  const isAdvice = isPassiveListening && /^Écoute bien le mot avant de l[’']écrire/i.test(instructionText);
   const [intruderSolved, setIntruderSolved] = useState(false);
   const intruderWords = extractIntruderWords(instructionText);
 
