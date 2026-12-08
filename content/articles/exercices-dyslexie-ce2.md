@@ -4,9 +4,10 @@ meta_description: "Au CE2, lisez par groupes de mots et remettez un récit dans 
 url: "/exercices-dyslexie-ce2"
 article_id: "SEO-ADD-022"
 article_type: "satellite"
-date_modified: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
+# Exercices pour un enfant dyslexique en CE2 : quoi travailler ?
 
 ## Deux fiches gratuites à imprimer
 
@@ -15,8 +16,8 @@ date_modified: "2026-12-02"
 
 [Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
 
-[Essayez les 20 premières questions gratuites en ligne](/#root) pour poursuivre au rythme de l’enfant.
-# Exercices pour un enfant dyslexique en CE2 : quoi travailler ?
+[Essayez les 22 activités gratuites en ligne](/#root) pour poursuivre au rythme de l’enfant.
+
 
 En CE2, les textes s’allongent, les consignes deviennent plus nombreuses et l’écrit intervient dans presque toutes les matières. Pour un enfant dyslexique, multiplier les fiches n’est pas forcément la meilleure réponse. Une séance courte, ciblée sur une difficulté précise et répétée régulièrement est souvent plus facile à intégrer au quotidien.
 
@@ -73,3 +74,4 @@ Au CE2, l’objectif n’est pas d’empiler des fiches. Ciblez une compétence,
 ## Des activités progressives plutôt qu’une recherche au hasard
 
 Au-delà des Dys a été conçu pour proposer aux familles un parcours structuré autour des difficultés de lecture et d’orthographe. Il peut compléter le travail du quotidien sans se substituer au suivi professionnel de l’enfant.
+

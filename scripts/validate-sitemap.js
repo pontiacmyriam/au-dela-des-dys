@@ -19,7 +19,11 @@ for (const [pattern, description] of requiredPatterns) {
 
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const articleCount = fs.readdirSync(contentDir).filter((name) => name.endsWith(".md")).length;
-const expectedLocations = articleCount + 2; // accueil + index /articles/
+const pdfs = fs.readdirSync(path.join(root, "public", "fiches-dyslexie")).filter((file) => /^[a-z0-9-]+\.pdf$/.test(file));
+const expectedLocations = articleCount + 2 + pdfs.length;
+for (const file of pdfs) {
+  if (!locations.includes(`https://www.audeladesdys.fr/fiches-dyslexie/${file}`)) throw new Error(`PDF absent du sitemap : ${file}`);
+}
 if (locations.length !== expectedLocations) {
   throw new Error(`Sitemap invalide : ${expectedLocations} URL SEO attendues pour ${articleCount} articles, ${locations.length} trouvées.`);
 }
@@ -46,3 +50,4 @@ for (const date of lastmods) {
 }
 
 console.log(`Sitemap XML valide : ${locations.length} URL uniques pour ${articleCount} articles, ${lastmods.length} date(s) lastmod explicite(s).`);
+

@@ -242,12 +242,14 @@ function pageTemplate(article, allArticles) {
   <meta property="og:description" content="${escapeHtml(article.metaDescription)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE_URL}/logo512.png" />
+  <meta property="og:image:alt" content="Logo Au-delà des Dys" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(article.metaTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(article.metaDescription)}" />
   <meta name="twitter:image" content="${SITE_URL}/logo512.png" />
+  <meta name="twitter:image:alt" content="Logo Au-delà des Dys" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="../articles.css" />
+  <link rel="stylesheet" href="/articles.css" />
   ${schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`).join("\n  ")}
 </head>
 <body>
@@ -280,7 +282,9 @@ function indexTemplate(articles) {
     url: canonical,
     mainEntity: { "@type": "ItemList", itemListElement: articles.map((article, index) => ({ "@type": "ListItem", position: index + 1, url: `${SITE_URL}${article.url}`, name: article.h1 })) },
   };
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Conseils dyslexie et troubles Dys | Au-delà des Dys</title><meta name="description" content="Guides pratiques sur la dyslexie, les apprentissages et l’accompagnement des enfants Dys." /><link rel="canonical" href="${canonical}" /><meta property="og:type" content="website" /><meta property="og:title" content="Conseils dyslexie et troubles Dys" /><meta property="og:description" content="Guides pratiques et fiables pour accompagner les enfants Dys." /><meta property="og:url" content="${canonical}" /><meta property="og:image" content="${SITE_URL}/logo512.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Conseils dyslexie et troubles Dys" /><meta name="twitter:description" content="Guides pratiques pour accompagner les enfants Dys." /><meta name="twitter:image" content="${SITE_URL}/logo512.png" /><link rel="stylesheet" href="../articles.css" /><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><a class="skip-link" href="#articles">Aller au contenu</a><header class="site-header"><a class="brand" href="/">Au-delà des Dys</a><nav><a href="/">Application</a><a href="/articles/" aria-current="page">Articles</a></nav></header><main id="articles" class="index"><section class="index-hero"><p class="eyebrow">Ressources pour les familles</p><h1>Comprendre et accompagner les troubles Dys</h1><p>Des articles approfondis, prudents et directement utiles pour mieux comprendre les difficultés de lecture et accompagner chaque enfant.</p></section><section class="article-grid" aria-label="Liste des articles">${cards}</section></main><footer><p>© ${new Date().getFullYear()} Au-delà des Dys — Informations générales, sans diagnostic médical.</p></footer></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Conseils dyslexie et troubles Dys | Au-delà des Dys</title><meta name="description" content="Guides pratiques sur la dyslexie, les apprentissages et l’accompagnement des enfants Dys." /><link rel="canonical" href="${canonical}" /><meta property="og:type" content="website" /><meta property="og:title" content="Conseils dyslexie et troubles Dys" /><meta property="og:description" content="Guides pratiques et fiables pour accompagner les enfants Dys." /><meta property="og:url" content="${canonical}" /><meta property="og:image" content="${SITE_URL}/logo512.png" />
+  <meta property="og:image:alt" content="Logo Au-delà des Dys" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Conseils dyslexie et troubles Dys" /><meta name="twitter:description" content="Guides pratiques pour accompagner les enfants Dys." /><meta name="twitter:image" content="${SITE_URL}/logo512.png" />
+  <meta name="twitter:image:alt" content="Logo Au-delà des Dys" /><link rel="stylesheet" href="/articles.css" /><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><a class="skip-link" href="#articles">Aller au contenu</a><header class="site-header"><a class="brand" href="/">Au-delà des Dys</a><nav><a href="/">Application</a><a href="/articles/" aria-current="page">Articles</a></nav></header><main id="articles" class="index"><section class="index-hero"><p class="eyebrow">Ressources pour les familles</p><h1>Comprendre et accompagner les troubles Dys</h1><p>Des articles approfondis, prudents et directement utiles pour mieux comprendre les difficultés de lecture et accompagner chaque enfant.</p></section><section class="article-grid" aria-label="Liste des articles">${cards}</section></main><footer><p>© ${new Date().getFullYear()} Au-delà des Dys — Informations générales, sans diagnostic médical.</p></footer></body></html>`;
 }
 
 const files = fs.readdirSync(CONTENT_DIR).filter((name) => name.endsWith(".md")).sort();
@@ -321,8 +325,10 @@ const sitemapUrls = [
   { url: "/" },
   { url: "/articles/" },
   ...articles.map((article) => ({ url: article.url, lastmod: article.dateModified || article.datePublished || "" })),
+  ...fs.readdirSync(path.join(PUBLIC_DIR, "fiches-dyslexie")).filter((file) => /^[a-z0-9-]+\.pdf$/.test(file)).sort().map((file) => ({ url: `/fiches-dyslexie/${file}` })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((item) => `  <url>\n    <loc>${SITE_URL}${item.url}</loc>${item.lastmod ? `\n    <lastmod>${item.lastmod}</lastmod>` : ""}\n  </url>`).join("\n")}\n</urlset>\n`;
 fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemap, "utf8");
 
 console.log(`${articles.length} articles générés dans public/ et sitemap mis à jour.`);
+

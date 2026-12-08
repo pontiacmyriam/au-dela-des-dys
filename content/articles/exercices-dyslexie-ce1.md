@@ -5,9 +5,10 @@ url: "/exercices-dyslexie-ce1"
 article_id: "SEO-ADD-030"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
+# Exercices de lecture au CE1 et dyslexie
 
 ## Deux fiches gratuites à imprimer
 
@@ -15,7 +16,7 @@ date_modified: "2026-12-02"
 - [Lire une phrase et retrouver qui agit (PDF A4)](/fiches-dyslexie/ce1-qui-fait-quoi.pdf)
 
 [Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
-# Exercices de lecture au CE1 et dyslexie
+
 
 En CE1, reprenez des correspondances déjà enseignées. Cette séance se concentre sur **ou**. Préparez quatre mots espacés sur une feuille et gardez un cache en papier si l’enfant perd sa place.
 
@@ -35,4 +36,5 @@ Pour travailler une étape plus simple, reprenez les [exercices de lecture du CP
 
 ## Continuer l’entraînement
 
-Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 22 activités gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+

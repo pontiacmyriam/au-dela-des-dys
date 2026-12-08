@@ -5,9 +5,10 @@ url: "/exercices-dyslexie-college"
 article_id: "SEO-ADD-032"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
+# Dyslexie au collège : exercices sur les consignes
 
 ## Deux fiches gratuites à imprimer
 
@@ -15,7 +16,7 @@ date_modified: "2026-12-02"
 - [Trouver l’information dans un message (PDF A4)](/fiches-dyslexie/college-lire-un-message-information.pdf)
 
 [Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
-# Dyslexie au collège : exercices sur les consignes
+
 
 Au collège, une consigne peut demander plusieurs actions dans une seule phrase. Cet exercice peut se faire avec une consigne de cours et deux couleurs, ou simplement en soulignant au crayon.
 
@@ -35,4 +36,7 @@ L’élève peut réutiliser ces étapes sur une consigne réelle. Consultez ég
 
 ## Continuer l’entraînement
 
-Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+Pour travailler plus précisément l’orthographe, consultez le guide [exercices de dysorthographie à la maison](/exercices-dysorthographie).
+
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 22 activités gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+

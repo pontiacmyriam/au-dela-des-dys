@@ -5,9 +5,10 @@ url: "/exercices-dyslexie-cm1-cm2"
 article_id: "SEO-ADD-031"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
+# Exercices de lecture au CM1 et CM2 pour élèves Dys
 
 ## Deux fiches gratuites à imprimer
 
@@ -15,7 +16,7 @@ date_modified: "2026-12-02"
 - [Résumer un paragraphe en une phrase (PDF A4)](/fiches-dyslexie/cm1-cm2-resumer-un-paragraphe.pdf)
 
 [Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
-# Exercices de lecture au CM1 et CM2 pour élèves Dys
+
 
 Au CM1 et au CM2, on peut conserver des thèmes adaptés à l’âge avec des textes courts et bien espacés. Essayez ce microtexte original, à lire en alternance si nécessaire.
 
@@ -37,4 +38,5 @@ Si le texte reste difficile à déchiffrer, l’adulte peut le lire une premièr
 
 ## Continuer l’entraînement
 
-Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 22 activités gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+
