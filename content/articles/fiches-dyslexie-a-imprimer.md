@@ -5,6 +5,7 @@ url: "/fiches-dyslexie-a-imprimer"
 article_id: "SEO-ADD-037"
 article_type: "satellite"
 date_published: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
 # 10 fiches de lecture gratuites à imprimer, du CP au collège
@@ -51,4 +52,5 @@ Choisissez selon l’aisance de l’enfant. Vous pouvez lire la consigne à voix
 
 ## Continuer en ligne
 
-[Essayez les 20 premières questions gratuites](/#root) ou retrouvez les [exercices de lecture classés par difficulté](/exercices-dyslexie).
+[Essayez les 22 activités gratuites](/#root) ou retrouvez les [exercices de lecture classés par difficulté](/exercices-dyslexie).
+

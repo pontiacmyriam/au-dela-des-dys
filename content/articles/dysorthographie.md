@@ -4,6 +4,7 @@ meta_description: "Comprenez la dysorthographie, ses manifestations et les solut
 url: "/dysorthographie"
 article_id: "SEO-ADD-003"
 article_type: "satellite"
+date_modified: "2026-12-08"
 ---
 
 # Comprendre la dysorthographie
@@ -113,6 +114,8 @@ Traitement de texte, correcteur, prédiction de mots, dictée vocale et synthès
 
 ## Comment aider son enfant au quotidien
 
+Pour travailler plus précisément l’orthographe, consultez le guide [exercices de dysorthographie à la maison](/exercices-dysorthographie).
+
 À la maison, privilégiez des activités courtes et ciblées. Travaillez une seule difficulté à la fois plutôt que de corriger toute une production. Par exemple, relisez d’abord pour vérifier le sens, puis recherchez uniquement les marques du pluriel.
 
 Encouragez l’enfant à verbaliser sa stratégie : découper le mot en syllabes, chercher un mot de la même famille, repérer une terminaison ou consulter un outil. Ces procédures sont plus utiles qu’une répétition mécanique sans compréhension.
@@ -203,3 +206,4 @@ Découvrez les outils proposés par **Au-delà des Dys** pour compléter, à la 
 - `Person` uniquement pour un auteur ou relecteur identifié sur la page
 
 Renseigner `headline`, `description`, `image`, `author`, `publisher`, `datePublished`, `dateModified` et `mainEntityOfPage`. Le balisage `FAQPage` doit correspondre exactement au contenu visible.
+

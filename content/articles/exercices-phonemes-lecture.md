@@ -5,6 +5,7 @@ url: "/exercices-phonemes-lecture"
 article_id: "SEO-ADD-028"
 article_type: "satellite"
 date_published: "2026-11-28"
+date_modified: "2026-12-08"
 ---
 
 # Phonèmes : exercices pour entendre les sons
@@ -29,4 +30,5 @@ Dites **mur** puis **car**. Les deux mots finissent par /r/. Une fois le son rep
 
 ## Continuer l’entraînement
 
-Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 22 activités gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+

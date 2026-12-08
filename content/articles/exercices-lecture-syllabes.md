@@ -5,6 +5,7 @@ url: "/exercices-lecture-syllabes"
 article_id: "SEO-ADD-027"
 article_type: "satellite"
 date_published: "2026-11-28"
+date_modified: "2026-12-08"
 ---
 
 # Lecture de syllabes : exercices de décodage
@@ -27,4 +28,5 @@ Si assembler deux sons reste difficile, revenez au [jeu oral sur les phonèmes](
 
 ## Continuer l’entraînement
 
-Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 20 premières questions gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+Retrouvez les [exercices de lecture par niveau](/exercices-dyslexie) pour choisir la suite. Pour essayer le parcours interactif, commencez par [les 22 activités gratuites](/#root). Pour aller plus loin, [l’abonnement à 7,99 € par mois](/cgv/) donne accès au parcours complet.
+

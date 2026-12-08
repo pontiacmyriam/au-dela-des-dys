@@ -4,7 +4,7 @@ meta_description: "Exercices de lecture du CP au collège et 10 fiches PDF gratu
 url: "/exercices-dyslexie"
 article_id: "SEO-ADD-008"
 article_type: "satellite"
-date_modified: "2026-12-02"
+date_modified: "2026-12-08"
 ---
 
 # Exercices de lecture pour les enfants dyslexiques
@@ -15,7 +15,7 @@ Lorsqu’un enfant dyslexique peine à lire, l’envie de multiplier les exercic
 
 [Téléchargez les 10 fiches de lecture gratuites à imprimer](/fiches-dyslexie-a-imprimer). Chaque fiche propose un exercice ciblé sur une page A4 avec des repères de correction.
 
-Pour un entraînement interactif, [essayez les 20 premières questions gratuites](/#root) et avancez à votre rythme.
+Pour un entraînement interactif, [essayez les 22 activités gratuites](/#root) et avancez à votre rythme.
 
 > **Avertissement :** ces exercices constituent un complément d’entraînement. Ils ne sont pas un traitement et ne remplacent ni un bilan ni une prise en soin professionnelle.
 
@@ -28,6 +28,8 @@ Pour un entraînement interactif, [essayez les 20 premières questions gratuites
 - [Collège : comprendre une consigne en plusieurs étapes](/exercices-dyslexie-college)
 
 ## Choisir un exercice selon la difficulté
+
+Pour travailler plus précisément l’orthographe, consultez le guide [exercices de dysorthographie à la maison](/exercices-dysorthographie).
 
 - [Distinguer les lettres b et d](/exercice-confusion-b-d)
 - [Distinguer les lettres p et q](/exercice-confusion-p-q)
@@ -231,3 +233,4 @@ Découvrez les exercices progressifs disponibles dans **Au-delà des Dys** pour 
 - `Organization` pour Au-delà des Dys
 
 Renseigner `headline`, `description`, `image`, `author`, `publisher`, `datePublished`, `dateModified` et `mainEntityOfPage`. Le balisage `FAQPage` doit correspondre exactement au contenu publié.
+
