@@ -1,13 +1,15 @@
 ---
 meta_title: "Exercices dyslexie CE2 : fluidité et compréhension"
-meta_description: "Au CE2, lisez par groupes de mots et remettez un récit dans l’ordre. Deux fiches de lecture corrigées à imprimer."
+meta_description: "Deux fiches de lecture CE2 à imprimer avec corrigés pour lire par groupes de mots et remettre un récit dans l’ordre. Accès au parcours gratuit en ligne."
 url: "/exercices-dyslexie-ce2"
 article_id: "SEO-ADD-022"
 article_type: "satellite"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Exercices pour un enfant dyslexique en CE2 : quoi travailler ?
+
+Si votre enfant lit chaque mot séparément, commencez par la fiche sur les groupes de mots. S’il a du mal à raconter ce qu’il vient de lire, choisissez la fiche sur l’ordre du récit. Vous pouvez aussi [essayer une activité gratuite avec audio](/#root).
 
 ## Deux fiches gratuites à imprimer
 

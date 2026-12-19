@@ -5,10 +5,12 @@ url: "/exercices-dyslexie-ce1"
 article_id: "SEO-ADD-030"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Exercices de lecture au CE1 et dyslexie
+
+Commencez par « Léon pousse le ballon ». Si votre enfant hésite sur « on », choisissez la première fiche. S’il lit la phrase, demandez-lui qui pousse le ballon. La seconde fiche permet de reprendre cette question avec d’autres phrases.
 
 ## Deux fiches gratuites à imprimer
 

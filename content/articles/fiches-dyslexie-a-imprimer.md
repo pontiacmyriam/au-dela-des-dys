@@ -5,7 +5,7 @@ url: "/fiches-dyslexie-a-imprimer"
 article_id: "SEO-ADD-037"
 article_type: "satellite"
 date_published: "2026-12-02"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # 10 fiches de lecture gratuites à imprimer, du CP au collège
@@ -14,6 +14,8 @@ Téléchargez la fiche qui correspond à la difficulté du moment. Chaque PDF ti
 
 Choisissez selon l’aisance de l’enfant. Vous pouvez lire la consigne à voix haute, laisser l’enfant répondre à l’oral ou faire une pause entre deux activités. Les fiches complètent le travail mené avec l’école et, le cas échéant, l’orthophoniste.
 
+
+Vous n’avez pas d’imprimante ? [Commencez le parcours de 22 activités gratuites en ligne](/#root). Pour travailler l’écriture avec un cahier, [préparez une courte dictée](/exercices-dysorthographie).
 
 ## CP
 

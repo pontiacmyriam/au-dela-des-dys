@@ -1,14 +1,16 @@
 ---
 meta_title: "Exercices dyslexie CP : sons, syllabes et PDF gratuits"
-meta_description: "Au CP, repérez le premier son, assemblez des syllabes et lisez une phrase courte. Deux fiches de lecture gratuites à imprimer."
+meta_description: "Deux fiches PDF de lecture au CP avec corrigés. Repérez le premier son, assemblez des syllabes ou essayez une activité gratuite en ligne."
 url: "/exercices-dyslexie-cp"
 article_id: "SEO-ADD-029"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Exercices de lecture au CP et dyslexie
+
+Dites « moto » et « mouton ». Votre enfant entend-il le même son au début ? Si oui, passez à la fiche sur les syllabes. Sinon, étirez le « m » ensemble et choisissez la première fiche.
 
 ## Deux fiches gratuites à imprimer
 

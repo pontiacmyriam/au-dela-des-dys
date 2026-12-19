@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-college"
 article_id: "SEO-ADD-032"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Dyslexie au collège : exercices sur les consignes
@@ -14,6 +14,12 @@ date_modified: "2026-12-08"
 
 - [Repérer les verbes d’une consigne (PDF A4)](/fiches-dyslexie/college-verbes-de-consigne.pdf)
 - [Trouver l’information dans un message (PDF A4)](/fiches-dyslexie/college-lire-un-message-information.pdf)
+
+## Lire une annonce du collège
+
+« Le club photo organise une sortie mercredi à 14 h. Rendez-vous devant le collège avec un appareil photo ou un téléphone chargé. En cas de pluie, la sortie est reportée. »
+
+Demandez à votre ado où et quand rejoindre le groupe, puis ce qui change s’il pleut. Il peut répondre en montrant les trois indices dans le texte. On se retrouve devant le collège mercredi à 14 h, sauf en cas de pluie. Dans ce cas, il faudra attendre une nouvelle date.
 
 [Voir toutes les fiches du CP au collège](/fiches-dyslexie-a-imprimer).
 

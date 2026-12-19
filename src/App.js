@@ -423,6 +423,23 @@ function loadSavedFolder() {
   }
 }
 
+// Shared only by retries of a pending order on this browser. Never sent to GA.
+const ATTEMPT_KEY = "addysPendingCheckoutV1";
+async function getCheckoutAttempt() {
+  function readOrCreate() {
+    const now = Date.now();
+    let pending;
+    try { pending = JSON.parse(localStorage.getItem(ATTEMPT_KEY)); } catch {}
+    if (pending && /^[a-f0-9]{32}$/.test(pending.id) &&
+        now >= pending.at && now - pending.at < 86400000) return pending.id;
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem(ATTEMPT_KEY, JSON.stringify({ id, at: now }));
+    return id;
+  }
+  return navigator.locks ? navigator.locks.request(ATTEMPT_KEY, readOrCreate) : readOrCreate();
+}
+
 export default function App() {
   const [hasActiveSubscription, setHasActiveSubscription] = useState(false);
   // Temporary QA-only switch: enabled in one branch-scoped Vercel Preview,
@@ -467,7 +484,8 @@ export default function App() {
   const [robotMood, setRobotMood] = useState("normal");
   const [showStar, setShowStar] = useState(false);
 
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState(() =>
+    new URLSearchParams(window.location.search).get("paiement") === "cancel" ? "parents" : "home");
   const [freeRoute, setFreeRoute] = useState(() => {
     try {
       const saved = localStorage.getItem("freeLearningRoute");
@@ -482,12 +500,32 @@ export default function App() {
   const updateProfile = (key, value) => setProfileDraft(previous => ({ ...previous, [key]: value }));
   function finishProfile(route) {
     if (freeRoute) return;
-    try { localStorage.setItem("freeLearningRoute", route); } catch {}
+    try {
+      const firstProfile = !localStorage.getItem("freeLearningRoute");
+      localStorage.setItem("freeLearningRoute", route);
+      if (firstProfile) trackCommercialEvent("local_profile_created");
+    } catch {}
+    if (!avatar) {
+      setAvatar("boy");
+      localStorage.setItem("avatar", "boy");
+    }
     setFreeRoute(route);
     setProfileDraft({ level: "", focus: "", reading: "", writing: "" });
-    setScreen("home");
+
+    setCurrentFolder(FREE_FOLDER_KEY);
+    setIndex(0);
+    resetExerciseVisuals();
+    trackCommercialEvent("exercise_open");
+    setScreen("exercise");
   }
-  const [showCheckoutConsent, setShowCheckoutConsent] = useState(false);
+  const checkoutBusy = useRef(false);
+  const checkoutRequest = useRef(null);
+  const [pendingCheckout, setPendingCheckout] = useState(false);
+  const [checkingAccess, setCheckingAccess] = useState(true);
+  const [accessUnknown, setAccessUnknown] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  const [cancelledCheckout, setCancelledCheckout] = useState(
+    () => new URLSearchParams(window.location.search).get("paiement") === "cancel");
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [cookieChoice, setCookieChoice] = useState(() => {
     try {
@@ -558,19 +596,27 @@ export default function App() {
       savedSessionId = localStorage.getItem(PREMIUM_SESSION_STORAGE_KEY);
     } catch {}
     const sessionId = checkoutSessionId || savedSessionId;
-    if (!sessionId) return;
+    if (params.get("paiement") === "cancel") window.history.replaceState({}, document.title, window.location.pathname);
+    if (!sessionId) { setCheckingAccess(false); return; }
 
     let cancelled = false;
     fetch(`/api/subscription-status?session_id=${encodeURIComponent(sessionId)}`, {
       cache: "no-store",
     })
-      .then((response) => response.ok ? response.json() : { active: false })
+      .then((response) => {
+        if (!response.ok) throw new Error("status");
+        return response.json();
+      })
       .then((result) => {
         if (cancelled) return;
+        if (typeof result.active !== "boolean") throw new Error("status");
         const active = result.active === true;
         setHasActiveSubscription(active);
         try {
-          if (active) localStorage.setItem(PREMIUM_SESSION_STORAGE_KEY, sessionId);
+          if (active) {
+            localStorage.setItem(PREMIUM_SESSION_STORAGE_KEY, sessionId);
+            localStorage.removeItem(ATTEMPT_KEY);
+          }
           else if (checkoutSessionId) localStorage.removeItem(PREMIUM_SESSION_STORAGE_KEY);
         } catch {}
         if (checkoutSessionId) {
@@ -582,9 +628,9 @@ export default function App() {
         }
       })
       .catch(() => {
-        if (!cancelled) setHasActiveSubscription(false);
+        if (!cancelled) setAccessUnknown(true);
         // A temporary outage must not erase the user's recoverable access link.
-      });
+      }).finally(() => { if (!cancelled) setCheckingAccess(false); });
     return () => { cancelled = true; };
   }, []);
 
@@ -707,8 +753,54 @@ export default function App() {
     }
   }, [screen, currentFolder, index, item, canAccessCurrentActivity, completedFolders, cookieChoice]);
   useEffect(() => {
-    if (screen === "parents" && !hasActiveSubscription) trackCommercialEvent("parent_offer_view");
-  }, [screen, hasActiveSubscription, cookieChoice]);
+    if (screen === "parents" && !loading && !checkingAccess && !accessUnknown && !hasActiveSubscription)
+      trackCommercialEvent("parent_offer_view");
+    if (screen !== "parents") {
+      checkoutRequest.current?.abort();
+      checkoutRequest.current = null;
+      setTermsAccepted(false);
+      setCheckoutError("");
+    }
+  }, [screen, loading, checkingAccess, accessUnknown, hasActiveSubscription, cookieChoice]);
+  const [entryVisible, setEntryVisible] = useState(() =>
+    document.getElementById("conversion-intro")?.hidden === false);
+  useEffect(() => {
+    const root = document.getElementById("root");
+    function enter() {
+      const action = root?.dataset.entry;
+      if (!action || loading) return;
+      delete root.dataset.entry;
+      setEntryVisible(false);
+      if (action === "start") trackCommercialEvent("free_cta_click");
+      if (action === "parents") setScreen("parents");
+      else if (freeRoute && action === "start") {
+        let folder = loadSavedFolder();
+        try { folder = JSON.parse(localStorage.getItem("progress"))?.folder || folder; } catch {}
+        setCurrentFolder(FOLDER_ORDER.includes(folder) ? folder : FREE_FOLDER_KEY);
+        setScreen("exercise");
+      } else setScreen("home");
+    }
+    enter();
+    window.addEventListener("addys-entry", enter);
+    return () => window.removeEventListener("addys-entry", enter);
+  }, [freeRoute, loading]);
+  const choiceSeen = useRef(false);
+  useEffect(() => {
+    if (!loading && !entryVisible && !freeRoute && screen === "home" &&
+        !choiceSeen.current && analyticsAllowed()) {
+      choiceSeen.current = true;
+      trackCommercialEvent("route_choice_view");
+    }
+  }, [loading, entryVisible, freeRoute, screen, cookieChoice]);
+  useEffect(() => {
+    function restore() {
+      checkoutBusy.current = false;
+      setPendingCheckout(false);
+      setTermsAccepted(false);
+    }
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
   const instructionText = item ? item.texte || "" : "";
 
   const needsWriting = isWriteInstruction(instructionText);
@@ -777,7 +869,7 @@ export default function App() {
   }
 
   function selectFolder(folderKey) {
-    if (!freeRoute && folderKey === FREE_FOLDER_KEY) { setScreen("profile"); return; }
+    if (!freeRoute && folderKey === FREE_FOLDER_KEY) { setScreen("home"); return; }
     trackCommercialEvent("exercise_open");
     setCurrentFolder(folderKey);
     setScreen("exercise");
@@ -798,37 +890,36 @@ export default function App() {
     }, 850);
   }
 
-  function handleSubscribe() {
-    trackCommercialEvent("subscribe_click");
-    setTermsAccepted(false);
-    setShowCheckoutConsent(true);
-  }
-
   async function startCheckout() {
-    if (!termsAccepted) return;
+    if (!termsAccepted || checkoutBusy.current || checkingAccess || accessUnknown ||
+        hasActiveSubscription || screen !== "parents") return;
+    checkoutBusy.current = true;
+    setPendingCheckout(true);
+    setCancelledCheckout(false);
+    setCheckoutError("");
+    trackCommercialEvent("subscribe_click");
+    const controller = new AbortController();
+    checkoutRequest.current = controller;
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
+      const attemptId = await getCheckoutAttempt();
       const response = await fetch("/api/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ legalConsent: true }),
+        signal: controller.signal,
+        body: JSON.stringify({ legalConsent: true, attemptId }),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Erreur lors de la création du paiement.");
-      }
-
-      if (data.url) {
-        trackCommercialEvent("begin_checkout");
-        window.location.href = data.url;
-      } else {
-        alert("Impossible d’ouvrir le paiement pour le moment.");
-      }
-    } catch (error) {
-      console.error("Erreur pendant l’ouverture du paiement :", error);
-      alert("Erreur pendant l’ouverture du paiement.");
-    }
+      if (!response.ok) throw new Error("checkout");
+      const { url } = await response.json();
+      if (controller.signal.aborted || !url || new URL(url).origin !== "https://checkout.stripe.com") throw new Error("url");
+      trackCommercialEvent("checkout_session_ready");
+      trackCommercialEvent("begin_checkout");
+      window.location.assign(url);
+    } catch {
+      checkoutBusy.current = false;
+      setPendingCheckout(false);
+      if (checkoutRequest.current === controller) setCheckoutError("Impossible d’ouvrir Stripe. Aucun paiement lancé depuis cet écran. Vous pouvez réessayer.");
+    } finally { clearTimeout(timer); checkoutRequest.current = null; }
   }
 
   function saveCookieChoice(choice) {
@@ -850,7 +941,7 @@ export default function App() {
 
   function startTraining() {
     if (!folders.length) return;
-    if (!freeRoute) { setScreen("profile"); return; }
+    if (!freeRoute) { setScreen("home"); return; }
 
     try {
       const saved = JSON.parse(localStorage.getItem("progress"));
@@ -866,6 +957,7 @@ export default function App() {
       setIndex(0);
     }
 
+    trackCommercialEvent("exercise_open");
     setScreen("exercise");
     resetExerciseVisuals();
   }
@@ -1015,7 +1107,11 @@ export default function App() {
       if (!audioRef.current) return;
       audioRef.current.currentTime = 0;
       audioRef.current.play()
-      .then(() => setQuizAudioPlayed(true))
+      .then(() => {
+        setQuizAudioPlayed(true);
+        if (currentFolder === FREE_FOLDER_KEY && index === 0)
+          recordTrialMetrics("audio", index, completedFolders.includes(FREE_FOLDER_KEY));
+      })
       .catch(() => setFeedback("Impossible de lancer le son. Vérifie le volume et réessaie."));
     };
 
@@ -1028,6 +1124,8 @@ export default function App() {
       const instruction = new SpeechSynthesisUtterance(`Écris ${kind} : ${expectedRaw}`);
       instruction.lang = "fr-FR";
       instruction.rate = 0.82;
+      if (currentFolder === FREE_FOLDER_KEY && index === 0)
+        instruction.onstart = () => recordTrialMetrics("audio", index, completedFolders.includes(FREE_FOLDER_KEY));
       instruction.onerror = playRecordedAudio;
       window.speechSynthesis.speak(instruction);
       return;
@@ -1370,33 +1468,15 @@ speech.volume = 1;
             {renderLegalFooter()}
           </main>
         </div>
-        {showCheckoutConsent && (
-          <div style={styles.modalBackdrop} role="presentation">
-            <section style={styles.consentModal} role="dialog" aria-modal="true" aria-labelledby="checkout-consent-title">
-              <h2 id="checkout-consent-title">Avant de poursuivre vers le paiement</h2>
-              <p>L’abonnement coûte 7,99 € par mois. Vous pourrez vérifier votre commande sur la page de paiement sécurisée Stripe.</p>
-              <label style={styles.consentLabel}>
-                <input
-                  type="checkbox"
-                  checked={termsAccepted}
-                  onChange={(event) => setTermsAccepted(event.target.checked)}
-                  required
-                />
-                <span>J’accepte les <a href="/cgv/" target="_blank" rel="noopener noreferrer">CGV</a> et j’ai lu la <a href="/politique-confidentialite/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.</span>
-              </label>
-              <div style={styles.consentActions}>
-                <button style={styles.btnSecondary} onClick={() => setShowCheckoutConsent(false)}>Annuler</button>
-                <button style={{ ...styles.btn, opacity: termsAccepted ? 1 : 0.55 }} disabled={!termsAccepted} onClick={startCheckout}>Continuer vers Stripe</button>
-              </div>
-            </section>
-          </div>
-        )}
         {renderCookiePreferences()}
         <SpeedInsights />
       </div>
     );
   }
 
+  if (entryVisible && screen === "home") {
+    return <>{renderCookiePreferences()}<SpeedInsights /></>;
+  }
   if (loading) {
     return (
       <div style={styles.desktopPage}>
@@ -1411,10 +1491,31 @@ speech.volume = 1;
     );
   }
 
-  if (!avatar) {
+  if (screen === "home" && !freeRoute) {
+    return (
+      <div style={styles.desktopPage}>
+        <main style={styles.avatarCard} className="start-panel">
+          <h1>Comment voulez-vous commencer ?</h1>
+          <p>Choisissez avec votre enfant. Les deux parcours proposent 22 activités gratuites.</p>
+          <button style={styles.btn} disabled={!data} onClick={() => finishProfile("foundations")}>Commencer par les bases</button>
+          <button style={styles.btnSecondary} disabled={!data} onClick={() => setScreen("profile")}>Choisir un parcours adapté</button>
+          <small>Observation sur cet appareil, sans chronomètre ni diagnostic.</small>
+          {!data && <p role="alert">Chargement impossible. Rechargez la page.</p>}
+          <button style={styles.btnSecondarySmall} onClick={() => setScreen("robot")}>Choisir mon robot (facultatif)</button>
+          <button style={styles.btnSecondarySmall} onClick={() => setScreen("parents")}>Espace parents</button>
+          <button style={styles.btnSecondarySmall} onClick={() => setScreen("scanner")}>Scanner une consigne</button>
+        </main>
+        {renderLegalFooter()}
+        {renderCookiePreferences()}
+        <SpeedInsights />
+      </div>
+    );
+  }
+  if (screen === "robot") {
     return (
       <div style={styles.desktopPage}>
         <main style={styles.avatarCard}>
+          <button style={styles.btnSecondarySmall} onClick={() => setScreen("home")}>← Retour</button>
           <h1 style={styles.avatarTitle}>Choisis ton robot</h1>
 <button
   onClick={() => {
@@ -1625,19 +1726,50 @@ speech.volume = 1;
           </button>
         </div>
 
-        {renderParentHistory()}
-        <section className="parent-offer" aria-label="Abonnement Au-delà des Dys">
-          <h2>Le parcours complet</h2>
-          <p>Les 22 activités de découverte et le scanner de consignes sont accessibles sans abonnement. Le parcours supplémentaire de lecture et d’écriture est proposé à <strong>7,99 € par mois</strong>.</p>
-          {hasActiveSubscription ? <p>Votre accès au parcours complet est actif.</p> :
-            <button style={styles.btn} onClick={handleSubscribe}>Débloquer le parcours — 7,99 €/mois</button>}
-          <p>Vous vérifiez votre commande avant tout paiement sur la page Stripe.</p>
+        <section className="parent-offer offer-v2" aria-label="Abonnement Au-delà des Dys">
+          <h2>Le parcours complet <span>7,99 € par mois</span></h2>
+          <p>Les 22 activités de découverte et le scanner restent gratuits. L’abonnement donne accès aux activités supplémentaires de lecture et d’écriture.</p>
+          <ul>
+            <li><strong>Sons complexes</strong> · Repérer « ou » dans poule, fou, moulin.</li>
+            <li><strong>Dictée guidée</strong> · Écrire « La poule est ici. »</li>
+            <li><strong>Lecture fluide</strong> · Lire « Le lapin court dans le pré. » à voix haute.</li>
+          </ul>
+          {checkingAccess ? <p role="status">Vérification de votre accès…</p> :
+            accessUnknown ? <p role="alert">Accès non vérifié. Rechargez la page avant tout nouvel abonnement.</p> :
+            hasActiveSubscription ? <p>Votre accès au parcours complet est actif.</p> :
+            <>
+              {cancelledCheckout && <p role="status">Paiement annulé. Vous pouvez continuer gratuitement.</p>}
+              <p>Renouvellement mensuel. Résiliable à tout moment avec effet à la fin de la période payée.</p>
+              <label style={styles.consentLabel}>
+                <input
+                  type="checkbox"
+                  disabled={pendingCheckout} checked={termsAccepted}
+                  onChange={(event) => setTermsAccepted(event.target.checked)}
+                  required
+                />
+                <span>J’accepte les <a href="/cgv/" target="_blank" rel="noopener noreferrer">CGV</a> et j’ai lu la <a href="/politique-confidentialite/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>.</span>
+              </label>
+              <button style={styles.btn} onClick={startCheckout} disabled={!termsAccepted || pendingCheckout}>
+                {pendingCheckout ? "Ouverture de Stripe…" : checkoutError ? "Réessayer sur Stripe · 7,99 €/mois" : "Continuer vers Stripe · 7,99 €/mois"}
+              </button>
+              <small>Aucun paiement sur cet écran. Vérifiez votre commande sur Stripe avant de payer.</small>
+              {checkoutError && <p role="alert">{checkoutError}</p>}
+            </>}
+          <div className="offer-links">
+            <button disabled={pendingCheckout} style={styles.btnSecondarySmall} onClick={() => {
+              if (!freeRoute) setScreen("home");
+              else if (completedFolders.includes(FREE_FOLDER_KEY)) selectFolder(FREE_FOLDER_KEY);
+              else startTraining();
+            }}>{hasActiveSubscription ? "Retour aux exercices" : "Continuer gratuitement"}</button>
+            <a href="#parent-history-title">Voir le suivi</a>
+          </div>
         </section>
+        {renderParentHistory()}
 
         <div style={styles.parentsText}>
           <h2>Bienvenue</h2>
           <p>
-            Je suis une maman d’enfants dyslexiques et dysorthographiques. Au fil des années, j’ai cherché des moyens simples d’aider mon enfant à comprendre, écrire et reprendre confiance. De cette recherche est né cet espace d’entraînement, pensé pour accompagner les enfants pas à pas.
+            Je suis AESH et maman d’une enfant dyslexique. Au fil des années, j’ai cherché des moyens simples d’aider mon enfant à comprendre, écrire et reprendre confiance. De cette recherche est né cet espace d’entraînement, pensé pour accompagner les enfants pas à pas.
           </p>
           <p>
             L’application aide l’enfant à écouter, observer, écrire, relire et progresser à son rythme. Le scanner de consignes est prévu comme une aide à la lecture et à la compréhension des consignes scolaires.
@@ -1858,7 +1990,9 @@ speech.volume = 1;
           <strong>{LABELS[completedFolder] || completedFolder}</strong>.
         </p>
 
-        {nextFolder ? (
+        {completedFolder === FREE_FOLDER_KEY && !hasActiveSubscription && !previewQaAccess ? (
+          <button style={styles.btn} onClick={() => setScreen("parents")}>Voir la suite avec un parent</button>
+        ) : nextFolder ? (
           <p style={styles.finishText}>
             Une nouvelle île t’attend : <strong>{LABELS[nextFolder]}</strong> !
           </p>
@@ -1866,7 +2000,7 @@ speech.volume = 1;
           <p style={styles.finishText}>Tu as terminé tout le parcours 👏</p>
         )}
 
-        {nextFolder && (
+        {nextFolder && (completedFolder !== FREE_FOLDER_KEY || hasActiveSubscription || previewQaAccess) && (
           <button
             style={styles.btn}
             onClick={() => {
@@ -1893,7 +2027,7 @@ speech.volume = 1;
             }
           }}
         >
-          🔁 Rejouer ce dossier
+          {completedFolder === FREE_FOLDER_KEY ? "Rejouer les activités gratuites" : "🔁 Rejouer ce dossier"}
         </button>
 
         <button
@@ -1938,8 +2072,9 @@ speech.volume = 1;
             <div className="world-journey-step"><span aria-hidden="true">📖</span><strong>Je lis</strong></div>
           </div>
 
+          <button style={styles.btnSecondarySmall} onClick={() => setScreen("robot")}>Changer de robot</button>
           <button style={styles.btn} onClick={startTraining}>
-            {freeRoute ? "🚀 Reprendre mon entraînement" : "🚀 Choisir mon parcours et commencer"}
+            {freeRoute ? "Reprendre les exercices" : "🚀 Choisir mon parcours et commencer"}
           </button>
 
           <section className="island-adventure" aria-labelledby="island-map-title">
@@ -2125,7 +2260,7 @@ speech.volume = 1;
                 </button>
               ))}
             </div>
-            {!quizAudioPlayed && <p style={{ textAlign: 'center' }}>Appuie d’abord sur « Écouter ».</p>}
+            {!quizAudioPlayed && <p style={{ textAlign: 'center' }}>{currentFolder === FREE_FOLDER_KEY && index === 0 && freeRoute === "foundations" ? "Appuie sur Écouter, puis touche le son entendu." : "Appuie d’abord sur « Écouter »."}</p>}
           </section>
         )}
 

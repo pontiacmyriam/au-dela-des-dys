@@ -19,9 +19,15 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "L’acceptation des CGV et de la politique de confidentialité est obligatoire." });
   }
 
+  const { attemptId } = req.body;
+  if (typeof attemptId !== "string" || !/^[a-f0-9]{32}$/.test(attemptId)) {
+    return res.status(400).json({ error: "Rechargez la page pour reprendre le paiement." });
+  }
+  res.setHeader("Cache-Control", "no-store");
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
+      locale: "fr",
       payment_method_types: ["card"],
       line_items: [
         {
@@ -31,11 +37,11 @@ module.exports = async function handler(req, res) {
       ],
       success_url: `${checkoutBaseUrl()}/?paiement=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${checkoutBaseUrl()}/?paiement=cancel`,
-    });
+    }, { idempotencyKey: "addys-checkout-v1-" + attemptId });
 
     res.status(200).json({ url: session.url });
   } catch (error) {
-    console.error("Erreur Stripe:", error);
+    console.error("Création Checkout impossible", error.type || "stripe_error");
     res.status(500).json({ error: "Erreur création session Stripe" });
   }
 };

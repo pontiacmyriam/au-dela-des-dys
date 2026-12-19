@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-cm1-cm2"
 article_id: "SEO-ADD-031"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Exercices de lecture au CM1 et CM2 pour élèves Dys
@@ -21,6 +21,18 @@ date_modified: "2026-12-08"
 Au CM1 et au CM2, on peut conserver des thèmes adaptés à l’âge avec des textes courts et bien espacés. Essayez ce microtexte original, à lire en alternance si nécessaire.
 
 > Mercredi, le club prépare une exposition sur les volcans. Lina apporte une pierre sombre. Avant d’ouvrir la salle, Sami écrit une étiquette expliquant d’où elle vient.
+
+## CM1 · Trouver une réponse dans le texte
+
+Lina prépare un gâteau avec son père. Elle sort la farine et les œufs. Son père allume le four. Pendant la cuisson, Lina range la cuisine.
+
+Demandez à votre enfant ce que fait Lina pendant la cuisson. Il peut montrer les mots « range la cuisine » pour justifier sa réponse.
+
+## CM2 · Relier deux idées
+
+Faites choisir entre « mais » et « parce que » dans ces phrases. « Je prends mon manteau … il fait froid. » « Je veux sortir … il pleut. »
+
+Dans la première phrase, « parce que » explique pourquoi on prend le manteau. Dans la seconde, « mais » indique ce qui risque d’empêcher la sortie.
 
 ## Repérer les informations utiles
 

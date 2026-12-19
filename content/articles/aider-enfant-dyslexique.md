@@ -1,4 +1,5 @@
 ---
+date_modified: "2026-12-19"
 meta_title: "Comment aider un enfant dyslexique à la maison ?"
 meta_description: "Comment aider un enfant dyslexique à la maison : lecture, fatigue, motivation, outils et conseils concrets pour progresser sans conflit."
 url: "/aider-enfant-dyslexique"
@@ -13,6 +14,10 @@ Lire avec un enfant dyslexique peut devenir un moment de tension : il hésite, r
 Pour aider un enfant dyslexique à progresser, la régularité compte davantage que la durée. Quelques minutes adaptées à son niveau, au bon moment et dans un climat serein sont souvent plus utiles qu’une longue séance imposée. Les conseils qui suivent doivent toujours être ajustés à son âge, à sa fatigue et aux recommandations des professionnels qui l’accompagnent.
 
 > **Avertissement :** ces conseils complètent l’accompagnement réalisé par les professionnels, mais ne remplacent ni un bilan ni une prise en soin individualisée.
+
+## Que faire ce soir après les devoirs ?
+
+Proposez à votre enfant de choisir entre [une fiche de lecture à imprimer](/fiches-dyslexie-a-imprimer) et [une activité en ligne avec réécoute](/#root). Lisez la consigne à deux. Demandez-lui de vous montrer ce qu’il a compris, puis laissez-le décider s’il veut continuer. Si le devoir porte sur l’écriture, voici [une dictée à préparer ensemble](/exercices-dysorthographie).
 
 ## Pourquoi la lecture est difficile pour un enfant dyslexique
 

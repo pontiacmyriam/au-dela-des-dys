@@ -3,7 +3,9 @@
 export const COMMERCIAL_STATE_KEY = 'commercialTrialMetricsV1';
 export const ADULT_CONSENT_KEY = 'adultAnalyticsConsentV1';
 const DAY_MS = 86400000;
-const EVENTS = new Set(['exercise_open','premium_offer_view','parent_offer_view',
+const EVENTS = new Set(['free_cta_click','route_choice_view','local_profile_created',
+  'activity_01_view','activity_01_audio_started','activity_02_view','free_trial_milestone_01',
+  'free_trial_milestone_03','checkout_session_ready','exercise_open','premium_offer_view','parent_offer_view',
   'subscribe_click','begin_checkout','premium_access_verified',
   'free_trial_started','free_trial_resumed','free_trial_milestone_05',
   'free_trial_milestone_10','free_trial_milestone_15','free_trial_milestone_20',
@@ -31,9 +33,14 @@ export function advanceTrialMetrics(previous, { type, index, now, alreadyComplet
       emit(index > 0 || alreadyCompleted ? 'free_trial_resumed' : 'free_trial_started');
     } else if (now - state.startedAt >= 7*DAY_MS) emit('free_trial_return_7d');
   }
+  if (!alreadyCompleted && !state.sent.includes('free_trial_completed')) {
+    if (type === 'open' && index === 0) emit('activity_01_view');
+    if (type === 'audio' && index === 0 && state.startedAt) emit('activity_01_audio_started');
+    if (type === 'open' && index === 1) emit('activity_02_view');
+  }
   if (type === 'complete' && state.startedAt) {
     const done = index+1;
-    if ([5,10,15,20].includes(done)) emit('free_trial_milestone_'+String(done).padStart(2,'0'));
+    if ([1,3,5,10,15,20].includes(done)) emit('free_trial_milestone_'+String(done).padStart(2,'0'));
     if (done===22) emit('free_trial_completed');
   }
   return {state,events};

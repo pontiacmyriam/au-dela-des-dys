@@ -1,6 +1,7 @@
 ---
-meta_title: "Exercices de dysorthographie à la maison : primaire et collège"
-meta_description: "Comment travailler l’orthographe avec un enfant dysorthographique ? Retrouvez des exemples de dictées courtes, de relecture et le parcours gratuit."
+date_modified: "2026-12-19"
+meta_title: "Exercices de dysorthographie et dictées adaptées à la maison"
+meta_description: "Préparez une dictée courte avec votre enfant, puis relisez un seul point à la fois. Exemples pour le primaire et le collège et activités gratuites en ligne."
 url: "/exercices-dysorthographie"
 article_id: "SEO-ADD-038"
 article_type: "satellite"
@@ -25,6 +26,12 @@ La réussite à une tâche orale ne signifie pas que l’orthographe du mot est 
 Choisissez trois mots de la semaine que l’enseignant a déjà abordés. Par exemple : petit, jardin, bateau. Lisez-les ensemble. L’enfant observe les lettres qui pourraient être oubliées, puis écrit un mot à la fois. Montrez le modèle pour comparer. Pour « petit », le t final s’entend dans « petite ». Pour « bateau », le son final s’écrit eau.
 
 Si une réponse est incorrecte, proposez une aide précise plutôt qu’une nouvelle liste entière. L’objectif est de comprendre ce qui a manqué, pas d’accumuler les fautes.
+
+## Une dictée guidée à faire à deux
+
+Lisez d’abord « Le chat dort sur le tapis. » Cachez le modèle et dictez en deux temps, « Le chat dort », puis « sur le tapis ». Attendez que votre enfant soit prêt avant de continuer.
+
+Redonnez le modèle. Demandez à votre enfant de vérifier la majuscule et le point. Si écrire toute la phrase est trop long, laissez-le compléter « Le … dort sur le tapis. » Le mot à retrouver est « chat ». Pour varier, [essayez les activités gratuites avec réécoute](/#root).
 
 ## Au collège : relire une phrase en deux étapes
 

@@ -697,3 +697,23 @@ body {
   .learning-frame main button, .learning-frame main label { overflow-wrap: anywhere; }
   .learning-frame main div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
 }
+
+/* Phase 2 — espace parents et accès au parcours */
+.start-panel, .offer-v2 { color: #123954; line-height: 1.5; overflow-wrap: anywhere; }
+.start-panel h1 { font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.2; }
+.start-panel button, .offer-v2 button { box-sizing: border-box; max-width: 100%; white-space: normal; }
+.start-panel > * + *, .offer-v2 > * + * { margin-top: 12px !important; }
+.start-panel button:first-of-type, .offer-v2 > button { color: white !important; background: #096453 !important; }
+.offer-v2 button:disabled, .start-panel button:disabled { opacity: .62; cursor: not-allowed !important; }
+.offer-v2 small, .start-panel small { display: block; font-size: .95rem; }
+.offer-v2 li { margin-bottom: 6px; }
+.offer-v2 ul { text-align: left; padding-left: 1.1em; }
+.offer-v2 a { color: #115572; text-decoration: underline; }
+.offer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#parent-history-title { scroll-margin-top: 5rem; }
+@media (max-width: 500px) {
+  .start-panel { padding: 18px !important; margin: 18px auto !important; }
+  .offer-v2 { padding: 14px; }
+}
+.offer-v2 input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; margin: 0; accent-color: #096453; }
+.offer-v2 h2 span { display: block; color: #096453; font-size: .88em; }

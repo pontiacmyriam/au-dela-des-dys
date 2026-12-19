@@ -1,15 +1,15 @@
 ---
-meta_title: "Exercices dyslexie gratuits : lecture du CP au collège"
-meta_description: "Exercices de lecture du CP au collège et 10 fiches PDF gratuites : sons, syllabes, fluidité et compréhension. Choisissez par niveau ou difficulté."
+meta_title: "Exercices dyslexie gratuits en ligne et en PDF du CP au collège"
+meta_description: "Choisissez un exercice de lecture selon la difficulté de votre enfant. Essayez 22 activités gratuites en ligne ou imprimez une des 10 fiches corrigées."
 url: "/exercices-dyslexie"
 article_id: "SEO-ADD-008"
 article_type: "satellite"
-date_modified: "2026-12-08"
+date_modified: "2026-12-19"
 ---
 
 # Exercices de lecture pour les enfants dyslexiques
 
-Lorsqu’un enfant dyslexique peine à lire, l’envie de multiplier les exercices est compréhensible. Pourtant, progresser ne consiste pas à répéter toujours plus longtemps la même tâche. Un entraînement utile cible une compétence précise, respecte le niveau réel de l’enfant et s’arrête avant que la fatigue ne transforme chaque mot en obstacle.
+Votre enfant hésite sur un mot ou perd le fil de la phrase ? S’il bute sur les sons, commencez par [assembler des syllabes](/exercices-lecture-syllabes). S’il lit les mots mais oublie le sens du texte, essayez [un court récit à remettre dans l’ordre](/exercices-dyslexie-ce2).
 
 ## Commencer par une fiche ou une activité en ligne
 
