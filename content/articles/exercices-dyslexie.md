@@ -4,7 +4,7 @@ meta_description: "Choisissez un exercice de lecture selon la difficulté de vot
 url: "/exercices-dyslexie"
 article_id: "SEO-ADD-008"
 article_type: "satellite"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Exercices de lecture pour les enfants dyslexiques
@@ -37,6 +37,8 @@ Pour travailler plus précisément l’orthographe, consultez le guide [exercice
 - [Écouter et manipuler les phonèmes](/exercices-phonemes-lecture)
 
 Commencez par une activité que l’enfant peut faire avec un peu d’aide. Le niveau indiqué sert à repérer un support adapté à son aisance en lecture.
+
+Si votre enfant reconnaît les mots mais s’arrête après chacun d’eux, essayez de [lire par groupes de sens](/lecture-dyslexie-fluidite). S’il bute sur un seul passage, demandez-lui de vous montrer où la lecture devient difficile avant de choisir un exercice.
 
 ## Pourquoi les exercices sont utiles
 

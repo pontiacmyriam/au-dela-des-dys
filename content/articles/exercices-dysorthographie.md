@@ -1,5 +1,5 @@
 ---
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 meta_title: "Exercices de dysorthographie et dictées adaptées à la maison"
 meta_description: "Préparez une dictée courte avec votre enfant, puis relisez un seul point à la fois. Exemples pour le primaire et le collège et activités gratuites en ligne."
 url: "/exercices-dysorthographie"
@@ -48,6 +48,16 @@ Sur une production plus longue, isolez seulement une ou deux phrases. Lorsqu’i
 5. Arrêtez si la fatigue ou la frustration augmente.
 
 L’[Assurance Maladie explique comment accompagner les troubles du langage écrit au quotidien](https://www.ameli.fr/assure/sante/themes/troubles-langage-ecrit/accompagnement-familial-scolarisation). Adaptez notamment les situations de travail aux recommandations des professionnels qui connaissent votre enfant.
+
+## Une dictée courte pour choisir les accents
+
+Lisez **école**, **père** et **forêt**. Laissez votre enfant observer les trois mots. Sur une feuille, écrivez « ecole », « pere » et « foret » sans accents en précisant que ce sont des mots à compléter. Demandez de remettre un seul accent par mot. Cachez ensuite le modèle et dictez seulement celui que votre enfant veut réessayer.
+
+**Correction.** École commence par é, père contient è et forêt se termine par êt. Dans « père » et « forêt », le son entendu ne suffit pas pour choisir entre è et ê. Comparez les modèles et tracez l’accent au-dessus de la bonne lettre.
+
+**Pour changer de difficulté**, dictez « photo ». Si votre enfant écrit « foto », il a bien entendu le premier son. Montrez que les deux lettres **ph** servent ici à l’écrire. Gardez cette étape pour une autre séance si les accents ont déjà demandé beaucoup d’efforts.
+
+Les mots école, père, forêt et photo figurent dans le parcours orthographe. Si la difficulté est de comprendre ce qu’une phrase indique, essayez plutôt les [exercices de compréhension CM1 et CM2](/exercices-dyslexie-cm1-cm2).
 
 ## Découvrir Au-delà des Dys
 

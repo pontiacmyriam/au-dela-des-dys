@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-ce1"
 article_id: "SEO-ADD-030"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Exercices de lecture au CE1 et dyslexie
@@ -35,6 +35,16 @@ Proposez **Lina mange sa soupe / moule.** Les deux possibilités peuvent être p
 Écrivez **Lina pose son bol. Elle souffle sur la soupe.** Lisez le passage chacun votre tour, puis demandez sur quoi Lina souffle. La réponse attendue est **sur la soupe**. À la prochaine séance, choisissez un mot nouveau avec **ou** et gardez une phrase connue pour commencer.
 
 Pour travailler une étape plus simple, reprenez les [exercices de lecture du CP](/exercices-dyslexie-cp). Pour allonger les phrases, voyez les [activités de lecture au CE2](/exercices-dyslexie-ce2).
+
+## Retrouver le son « on » dans un petit texte
+
+**Léon pose son ballon sur le banc. Il part chercher sa veste.**
+
+Demandez à votre enfant de montrer les trois mots où il entend « on ». Puis cachez le texte et demandez où se trouve le ballon.
+
+**Réponse.** Léon, son et ballon. Le ballon est sur le banc. Si votre enfant désigne « banc », prononcez « banc » puis « bon » en gardant le même début. Laissez-le choisir celui qui ressemble à la fin de « ballon ».
+
+Si chaque mot demande encore un effort, vous pouvez [alterner vos voix pour relire la phrase](/lecture-dyslexie-fluidite).
 
 ## Continuer l’entraînement
 

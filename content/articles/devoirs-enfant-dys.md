@@ -4,6 +4,7 @@ meta_description: "Fatigue, pauses, consignes, durée et autonomie : des conseil
 url: "/devoirs-enfant-dys"
 article_id: "SEO-ADD-009"
 article_type: "satellite"
+date_modified: "2026-12-21"
 ---
 
 # Devoirs d’un enfant Dys : comment aider sans conflit
@@ -90,6 +91,8 @@ Il n’existe pas de durée universelle. Elle dépend de l’âge, des consignes
 Au quotidien, observez davantage l’état de l’enfant que l’horloge. Les réponses au hasard, les pleurs, l’opposition inhabituelle, les erreurs qui se multiplient ou l’incapacité à reformuler montrent que la séance n’est plus productive.
 
 Une pause courte peut suffire. Si l’enfant ne récupère pas, arrêter et transmettre une information factuelle à l’enseignant est souvent préférable à poursuivre dans le conflit : durée travaillée, tâche réalisée et point de blocage.
+
+Pour savoir si un [outil de lecture](/outils-dyslexie) aide vraiment pendant les devoirs, essayez-le sur une seule consigne. Demandez ensuite à votre enfant de reformuler ce qu’il doit faire. Gardez le support qui lui permet de commencer avec moins d’aide.
 
 ## Maintenir la motivation
 

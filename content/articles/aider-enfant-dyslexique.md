@@ -1,5 +1,5 @@
 ---
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 meta_title: "Comment aider un enfant dyslexique à la maison ?"
 meta_description: "Comment aider un enfant dyslexique à la maison : lecture, fatigue, motivation, outils et conseils concrets pour progresser sans conflit."
 url: "/aider-enfant-dyslexique"
@@ -28,6 +28,8 @@ Chez un enfant dyslexique, l’identification des mots reste souvent lente, impr
 Cette difficulté explique un décalage fréquent : l’enfant comprend très bien une histoire entendue, mais beaucoup moins bien le même texte lorsqu’il doit le lire seul. Elle explique aussi sa fatigue. Une page apparemment courte peut lui demander un effort considérable.
 
 Refuser de lire, se distraire ou négocier ne signifie donc pas nécessairement qu’il manque de volonté. Ces réactions peuvent traduire la peur de se tromper, la fatigue ou le souvenir d’expériences répétées d’échec. Comprendre ce coût cognitif aide à choisir un accompagnement plus efficace.
+
+Pour répondre à ses questions, vous pouvez [expliquer la dyslexie avec des mots simples](/expliquer-dyslexie-enfant) et [reprendre les idées reçues](/idees-recues-dyslexie) entendues dans l’entourage.
 
 ## Créer un environnement rassurant
 

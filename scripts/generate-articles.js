@@ -178,6 +178,14 @@ function selectRelated(article, allArticles) {
     .map(({ candidate }) => candidate);
 }
 
+const measurePanel = `<details id="mesure-guides" hidden>
+<summary>Mesure d’audience facultative et choix des cookies</summary>
+<p>Ces ressources restent accessibles sans suivi. Avec votre accord, Google Analytics mesure les visites, les clics sur les fiches et le passage aux activités. Vous pouvez revenir sur votre choix ici ou dans l’application.</p>
+<p><a href="/politique-cookies/">Politique de cookies</a></p>
+<label><input type="checkbox"> Je suis un adulte responsable et j’autorise cette mesure.</label>
+<div><button type="button" data-accept disabled>Accepter</button> <button type="button" data-refuse>Refuser</button> <span role="status"></span></div>
+</details><script defer src="/mesure-guides.js"></script>`;
+
 function pageTemplate(article, allArticles) {
   const canonical = `${SITE_URL}${article.url}`;
   const faq = extractFaq(article.markdown);
@@ -257,7 +265,7 @@ function pageTemplate(article, allArticles) {
   <header class="site-header">
     <a class="brand" href="/">Au-delà des Dys</a>
     <nav aria-label="Navigation principale"><a href="/">Application</a><a href="/articles/">Tous les articles</a></nav>
-  </header>
+  </header>${measurePanel}
   <main id="article" class="article-layout">
     <article class="article-card">${article.html}</article>
     <aside class="related" aria-label="Articles complémentaires">
@@ -284,7 +292,16 @@ function indexTemplate(articles) {
   };
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Conseils dyslexie et troubles Dys | Au-delà des Dys</title><meta name="description" content="Guides pratiques sur la dyslexie, les apprentissages et l’accompagnement des enfants Dys." /><link rel="canonical" href="${canonical}" /><meta property="og:type" content="website" /><meta property="og:title" content="Conseils dyslexie et troubles Dys" /><meta property="og:description" content="Guides pratiques et fiables pour accompagner les enfants Dys." /><meta property="og:url" content="${canonical}" /><meta property="og:image" content="${SITE_URL}/logo512.png" />
   <meta property="og:image:alt" content="Logo Au-delà des Dys" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Conseils dyslexie et troubles Dys" /><meta name="twitter:description" content="Guides pratiques pour accompagner les enfants Dys." /><meta name="twitter:image" content="${SITE_URL}/logo512.png" />
-  <meta name="twitter:image:alt" content="Logo Au-delà des Dys" /><link rel="stylesheet" href="/articles.css" /><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><a class="skip-link" href="#articles">Aller au contenu</a><header class="site-header"><a class="brand" href="/">Au-delà des Dys</a><nav><a href="/">Application</a><a href="/articles/" aria-current="page">Articles</a></nav></header><main id="articles" class="index"><section class="index-hero"><p class="eyebrow">Ressources pour les familles</p><h1>Comprendre et accompagner les troubles Dys</h1><p>Des articles approfondis, prudents et directement utiles pour mieux comprendre les difficultés de lecture et accompagner chaque enfant.</p></section><section class="article-grid" aria-label="Liste des articles">${cards}</section></main><footer><p>© ${new Date().getFullYear()} Au-delà des Dys — Informations générales, sans diagnostic médical.</p></footer></body></html>`;
+  <meta name="twitter:image:alt" content="Logo Au-delà des Dys" /><link rel="stylesheet" href="/articles.css" /><script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><a class="skip-link" href="#articles">Aller au contenu</a><header class="site-header"><a class="brand" href="/">Au-delà des Dys</a><nav><a href="/">Application</a><a href="/articles/" aria-current="page">Articles</a></nav></header>${measurePanel}<main id="articles" class="index"><section class="index-hero"><p class="eyebrow">Ressources pour les familles</p><h1>Comprendre et accompagner les troubles Dys</h1><p>Des articles approfondis, prudents et directement utiles pour mieux comprendre les difficultés de lecture et accompagner chaque enfant.</p></section><nav class="guides-par-besoin" aria-label="Choisir une activité">
+  <h2>Par quoi commencer aujourd’hui ?</h2>
+  <ul>
+    <li>Pour passer des lettres au mot, <a href="/exercices-lecture-syllabes">assembler des syllabes</a>.</li>
+    <li>Pour reprendre une phrase sans se presser, <a href="/lecture-dyslexie-fluidite">lire à deux voix</a>.</li>
+    <li>Pour apprendre à justifier une réponse, <a href="/exercices-dyslexie-cm1-cm2">chercher un indice en CM1 et CM2</a>.</li>
+    <li>Pour savoir quoi rendre en classe, <a href="/exercices-dyslexie-college">découper une consigne au collège</a>.</li>
+    <li>Pour travailler une difficulté à la fois, <a href="/exercices-dysorthographie">préparer une dictée</a>.</li>
+  </ul>
+</nav><section class="article-grid" aria-label="Liste des articles">${cards}</section></main><footer><p>© ${new Date().getFullYear()} Au-delà des Dys — Informations générales, sans diagnostic médical.</p></footer></body></html>`;
 }
 
 const files = fs.readdirSync(CONTENT_DIR).filter((name) => name.endsWith(".md")).sort();

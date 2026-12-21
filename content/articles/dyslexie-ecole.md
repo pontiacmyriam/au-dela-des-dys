@@ -4,6 +4,7 @@ meta_description: "Conseils pratiques pour communiquer efficacement avec les ens
 url: "/dyslexie-ecole"
 article_id: "SEO-ADD-017"
 article_type: "satellite"
+date_modified: "2026-12-21"
 ---
 
 # Dyslexie et école : comment collaborer avec les enseignants
@@ -52,6 +53,8 @@ Présentez les recommandations professionnelles comme des informations à mettre
 
 Utilisez un vocabulaire de coopération : « Que pouvons-nous essayer ? », « Comment saurons-nous si cela aide ? » ou « Quand faisons-nous le point ? ». Si un désaccord persiste, reformulez les faits et demandez quel interlocuteur peut clarifier la procédure : directeur, chef d’établissement, médecin scolaire ou enseignant référent.
 
+Pour préparer une discussion en classe, partez d’une tâche précise. Les pistes pour [adapter une consigne ou un support](/adapter-enseignement-dyslexie) permettent de proposer un essai concret.
+
 ## Les aménagements possibles
 
 Les adaptations dépendent du profil de l’élève. Elles peuvent concerner l’accès à la consigne, la quantité d’écrit, le temps, l’évaluation ou les outils.
@@ -71,6 +74,8 @@ Exemples possibles :
 Une adaptation ne doit pas être appliquée mécaniquement. Lire toutes les consignes à un élève qui peut en lire certaines seul risque de limiter son autonomie. À l’inverse, retirer une aide parce qu’il réussit avec elle confond l’efficacité de la compensation avec la disparition du besoin.
 
 Le [PAP, le PPS et le PPRE](/amenagement-scolaire-dys) répondent à des situations différentes. Leur formalisation facilite la continuité entre enseignants, mais ne remplace pas le dialogue sur les usages concrets.
+
+Pour les élèves qui changent de professeur, consultez les [adaptations au collège](/dyslexie-college-amenagements).
 
 ## Comment suivre les progrès
 

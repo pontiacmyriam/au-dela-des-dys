@@ -4,7 +4,7 @@ meta_description: "Deux fiches de lecture CE2 à imprimer avec corrigés pour li
 url: "/exercices-dyslexie-ce2"
 article_id: "SEO-ADD-022"
 article_type: "satellite"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Exercices pour un enfant dyslexique en CE2 : quoi travailler ?
@@ -45,11 +45,23 @@ La compréhension ne doit pas disparaître derrière le décodage. Choisissez un
 
 Il peut parfois être utile de lire une partie du texte à voix haute avec lui, selon l’objectif de la séance.
 
+### À quoi renvoie le petit mot « la » ?
+
+**Lina plie une feuille. Elle la glisse dans une enveloppe. Puis elle écrit le prénom de Noé sur l’enveloppe.**
+
+Demandez d’abord qui glisse la feuille. Puis demandez de remplacer « la » par le nom de l’objet. Pour finir, remettez les actions dans l’ordre en partant de cette liste mélangée : écrire, plier, glisser.
+
+**Correction.** « Elle » désigne Lina. « Lina glisse la feuille dans une enveloppe » garde le sens du récit. On plie, on glisse, puis on écrit. Si votre enfant propose « l’enveloppe », relisez sa proposition à voix haute et mimez le geste avec les deux objets.
+
+Pour travailler les pauses dans ce récit, [lisez par groupes de mots](/lecture-dyslexie-fluidite).
+
 ## 4. Orthographe : travailler peu de mots à la fois
 
 Cinq mots réellement travaillés peuvent être plus utiles qu’une longue liste apprise dans la fatigue. Faites observer le mot, repérer sa difficulté, le cacher, l’écrire puis le vérifier.
 
 Réutilisez ensuite le mot dans une phrase. Les révisions espacées permettent de revoir régulièrement les mots qui restent fragiles.
+
+Si le mot est bien lu mais difficile à écrire de mémoire, essayez de [préparer une dictée en deux étapes](/exercices-dysorthographie).
 
 ## 5. Transformer l’exercice en petit jeu
 

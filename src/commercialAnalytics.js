@@ -6,7 +6,7 @@ const DAY_MS = 86400000;
 const EVENTS = new Set(['free_cta_click','route_choice_view','local_profile_created',
   'activity_01_view','activity_01_audio_started','activity_02_view','free_trial_milestone_01',
   'free_trial_milestone_03','checkout_session_ready','exercise_open','premium_offer_view','parent_offer_view',
-  'subscribe_click','begin_checkout','premium_access_verified',
+  'checkout_cancelled','checkout_error','checkout_unconfirmed','subscription_confirmed','subscribe_click','begin_checkout','premium_access_verified',
   'free_trial_started','free_trial_resumed','free_trial_milestone_05',
   'free_trial_milestone_10','free_trial_milestone_15','free_trial_milestone_20',
   'free_trial_completed','free_trial_return_7d']);
@@ -44,4 +44,18 @@ export function advanceTrialMetrics(previous, { type, index, now, alreadyComplet
     if (done===22) emit('free_trial_completed');
   }
   return {state,events};
+}
+
+// Une tentative consentie, dans cet onglet seulement. Aucun identifiant Stripe.
+export function checkoutSignal(storage, step, now = Date.now()) {
+  const key = 'addysMeasuredCheckout';
+  try {
+    if (step === 'start') { storage.setItem(key,String(now)); return; }
+    const at = Number(storage.getItem(key));
+    storage.removeItem(key);
+    if (!at || now < at || now-at > 86400000) return;
+    if (step === 'cancel') return 'checkout_cancelled';
+    if (step === 'verified') return 'subscription_confirmed';
+    if (step === 'inactive') return 'checkout_unconfirmed';
+  } catch { /* Le paiement reste indépendant de la mesure. */ }
 }

@@ -419,3 +419,23 @@ footer p { margin: 0.35rem auto; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+#mesure-guides:not([hidden]) {
+  box-sizing: border-box;
+  width: min(94%, 68rem);
+  margin: .75rem auto;
+  padding: .65rem 1rem;
+  background: #f3f9fd;
+  color: #102a43;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+#mesure-guides summary { cursor: pointer; font-weight: 600; }
+#mesure-guides button { min-height: 44px; margin: .5rem .4rem 0 0; padding: .5rem 1rem; font: inherit; }
+#mesure-guides :focus-visible { outline: 3px solid #075f86; outline-offset: 3px; }
+@media print { #mesure-guides { display: none; } }
+.guides-par-besoin { display: block; margin: 1.5rem 0; padding: 1rem; background: #edfcf8; border-radius: 1rem; }
+.guides-par-besoin h2 { margin: 0; }
+.guides-par-besoin ul { padding-left: 1.35rem; }
+.guides-par-besoin li { margin-block: .6rem; line-height: 1.6; }
+.guides-par-besoin a { color: #075f86; text-decoration: underline; overflow-wrap: anywhere; }

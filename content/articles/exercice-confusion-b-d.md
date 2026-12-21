@@ -5,7 +5,7 @@ url: "/exercice-confusion-b-d"
 article_id: "SEO-ADD-025"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-21"
 ---
 
 # Confusion b et d : exercices de lecture
@@ -25,6 +25,8 @@ Présentez une carte à la fois, dans cet ordre : **ba, da, di, bi**. Si l’enf
 Proposez **bol**, **dame**, **bulle** et **dodo**, selon les sons déjà connus. Si une image est disponible, montrez-la après la lecture du mot. La réponse attendue commence respectivement par **b**, **d**, **b** et **d**.
 
 Une confusion isolée ne suffit pas à identifier une dyslexie. Vous pouvez poursuivre avec [des exercices sur p et q](/exercice-confusion-p-q) si ces lettres posent également problème.
+
+Pour des erreurs plus variées, consultez le guide sur les [inversions et confusions de lettres](/inverse-confond-lettres).
 
 ## Continuer l’entraînement
 

@@ -5,7 +5,7 @@ url: "/exercices-phonemes-lecture"
 article_id: "SEO-ADD-028"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-21"
 ---
 
 # Phonèmes : exercices pour entendre les sons
@@ -27,6 +27,14 @@ Prononcez **fil**. L’enfant avance un jeton à chaque son : /f/ – /i/ – /l
 ## Repérer la fin
 
 Dites **mur** puis **car**. Les deux mots finissent par /r/. Une fois le son repéré, proposez **sac** comme intrus. Prolongez avec la [lecture de syllabes](/exercices-lecture-syllabes) lorsque l’enfant est prêt à passer aux lettres.
+
+## Distinguer « ou » et « on » à l’oreille
+
+Dessinez une poule et un ballon. Dites **moulin**, puis **melon**, sans montrer les mots. L’enfant pointe la poule quand il entend « ou » et le ballon quand il entend « on ». Redites les mots dans un ordre différent.
+
+**Correction.** Dans moulin, on entend « ou » au début, comme dans poule. Dans melon, on entend « on » à la fin, comme dans ballon. Pour aider, dites « mou » et « lon » séparément. Montrez ensuite les quatre mots et entourez les deux lettres qui vont ensemble.
+
+Pour retrouver « on » dans un texte, passez aux [exercices du CE1](/exercices-dyslexie-ce1).
 
 ## Continuer l’entraînement
 

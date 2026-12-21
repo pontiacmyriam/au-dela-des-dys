@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-cm1-cm2"
 article_id: "SEO-ADD-031"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Exercices de lecture au CM1 et CM2 pour élèves Dys
@@ -33,6 +33,16 @@ Demandez à votre enfant ce que fait Lina pendant la cuisson. Il peut montrer le
 Faites choisir entre « mais » et « parce que » dans ces phrases. « Je prends mon manteau … il fait froid. » « Je veux sortir … il pleut. »
 
 Dans la première phrase, « parce que » explique pourquoi on prend le manteau. Dans la seconde, « mais » indique ce qui risque d’empêcher la sortie.
+
+## Même texte, deux façons de justifier sa réponse
+
+**Au retour de la cour, Sami pose son parapluie mouillé près du radiateur. Il ouvre son cahier.**
+
+**Au CM1**, quel objet est mouillé ? Montre le groupe de mots qui donne la réponse. On peut souligner « son parapluie mouillé ». Le radiateur indique un lieu.
+
+**Au CM2**, peut-on affirmer qu’il pleut encore ? Non. Le parapluie est mouillé, mais aucune phrase ne décrit le temps qu’il fait maintenant. Inventez une phrase qui permettrait de répondre oui, par exemple « Derrière la vitre, la pluie tombe toujours ».
+
+Si votre enfant répond trop vite, tracez deux colonnes sur une feuille : ce que je lis et ce que je suppose. Placez une seule idée dans chaque colonne.
 
 ## Repérer les informations utiles
 

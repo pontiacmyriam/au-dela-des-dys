@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-cp"
 article_id: "SEO-ADD-029"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Exercices de lecture au CP et dyslexie
@@ -21,6 +21,14 @@ Dites « moto » et « mouton ». Votre enfant entend-il le même son au début 
 
 
 Pour choisir un exercice au CP, partez des correspondances entre lettres et sons déjà travaillées en classe. Les exemples ci-dessous utilisent des lettres courantes. Remplacez un mot si l’enfant n’a pas encore étudié son graphème.
+
+## Deux mêmes syllabes, un seul mot
+
+Écrivez **pa** sur deux papiers. Laissez votre enfant les lire séparément, puis rapprochez-les. Demandez-lui de dire le mot entier sans faire de pause. Cachez une carte et demandez ce qui manque pour retrouver **papa**.
+
+**Pour vérifier ensemble**, il reste « pa ». Il faut remettre un deuxième « pa ». Si votre enfant répond « a », prononcez lentement la syllabe entière en montrant le p, puis relisez le mot à deux voix.
+
+Le mot papa fait aussi partie du parcours de découverte consacré aux premiers sons.
 
 ## Du son à la carte
 

@@ -5,7 +5,7 @@ url: "/exercices-dyslexie-college"
 article_id: "SEO-ADD-032"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-19"
+date_modified: "2026-12-21"
 ---
 
 # Dyslexie au collège : exercices sur les consignes
@@ -33,6 +33,16 @@ Lisez **Souligne les deux arguments du texte, puis explique lequel te paraît le
 ## Découper une consigne de sciences
 
 Proposez **Observe le tableau et compare les températures relevées à 8 h et à 16 h.** L’élève peut noter **1. Trouver les deux valeurs. 2. Dire laquelle est la plus élevée, ou signaler qu’elles sont égales.** Si le tableau indique **12 °C** à 8 h et **18 °C** à 16 h, la valeur la plus élevée est celle de 16 h.
+
+## Quand une consigne demande deux actions
+
+**Document.** « L’ancien parking a été remplacé par un square. Une piste cyclable relie maintenant la gare au collège. »
+
+**Consigne.** Relève deux changements dans le quartier puis justifie l’un de tes choix en citant le document.
+
+**Réponse possible.** Un square remplace le parking et une piste cyclable a été créée. Pour le premier changement, je m’appuie sur « L’ancien parking a été remplacé par un square ».
+
+Pour vérifier le travail, coche les deux changements, puis entoure la citation. Si tu as seulement recopié le document, reprends d’abord les deux idées avec tes propres mots.
 
 ## Vérifier la forme attendue
 

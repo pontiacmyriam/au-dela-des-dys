@@ -5,7 +5,7 @@ url: "/exercices-lecture-syllabes"
 article_id: "SEO-ADD-027"
 article_type: "satellite"
 date_published: "2026-11-28"
-date_modified: "2026-12-08"
+date_modified: "2026-12-21"
 ---
 
 # Lecture de syllabes : exercices de décodage
@@ -15,6 +15,12 @@ Choisissez deux consonnes et deux voyelles déjà connues. Des cartes faites à 
 ## Assembler deux sons
 
 Écrivez **m**, **l**, **a** et **i** sur quatre cartes différentes. Rapprochez **m** et **a**, puis lisez **ma**. Faites ensuite essayer **li**, **mi** et **la**. Une consonne continue comme **m** peut être tenue un instant avant la voyelle pour rendre la fusion audible.
+
+## Est-ce que l’ordre des syllabes change le mot ?
+
+Écrivez **ba** et **teau** sur deux cartes. Dites « bateau » sans montrer les cartes. L’enfant choisit ce qu’il entend au début, place la deuxième carte puis lit le tout.
+
+Si l’enfant commence par « teau », lisez cet assemblage puis dites « bateau ». Quel morceau arrive en premier dans le mot entendu ? Replacez **ba** à gauche. Au besoin, lisez vous-même **teau** pour que l’enfant puisse se concentrer sur l’ordre.
 
 ## Reconstituer un mot
 

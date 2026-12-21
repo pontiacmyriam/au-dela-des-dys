@@ -6,7 +6,7 @@ import { orderPedagogically } from "./pedagogicalOrder";
 import { assessSpelling } from "./spellingValidation";
 import { PROFILE_ROUTES, recommendRoute, buildProfileProgression } from "./profileProgression";
 import { HISTORY_KEY, loadHistory, appendOutcome, localDay, summarizeHistory } from "./learningHistory";
-import { COMMERCIAL_STATE_KEY, ADULT_CONSENT_KEY, isCommercialEvent, isProductionAnalyticsHost, cleanPageLocation, cleanReferrer, advanceTrialMetrics } from "./commercialAnalytics";
+import { checkoutSignal, COMMERCIAL_STATE_KEY, ADULT_CONSENT_KEY, isCommercialEvent, isProductionAnalyticsHost, cleanPageLocation, cleanReferrer, advanceTrialMetrics } from "./commercialAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./App.css";
 
@@ -44,6 +44,17 @@ function trackCommercialEvent(eventName) {
     page_location: cleanPageLocation(window.location.href),
     page_referrer: cleanReferrer(document.referrer),
   });
+}
+
+function measureCheckout(step) {
+  try {
+    if (!analyticsAllowed() || !window.__auDelaDesDysGaConfigured) {
+      sessionStorage.removeItem("addysMeasuredCheckout");
+      return;
+    }
+    const signal = checkoutSignal(sessionStorage, step);
+    if (signal) trackCommercialEvent(signal);
+  } catch { /* Le stockage facultatif ne doit jamais bloquer Stripe. */ }
 }
 
 function recordTrialMetrics(type, index, alreadyCompleted = false) {
@@ -587,6 +598,31 @@ export default function App() {
   }, [cookieChoice]);
 
   useEffect(() => {
+    function refreshChoice() {
+      try {
+        const value = localStorage.getItem("cookieConsent");
+        const confirmed = localStorage.getItem(ADULT_CONSENT_KEY) === "confirmed";
+        if (!confirmed || !["accepted", "analytics-granted"].includes(value)) {
+          disableGoogleAnalytics();
+          try { sessionStorage.removeItem("addysMeasuredCheckout"); } catch {}
+        }
+        setAdultAnalyticsConfirmed(confirmed);
+        setCookieChoice(!confirmed && ["accepted", "analytics-granted"].includes(value) ? null : value);
+      } catch { disableGoogleAnalytics(); }
+    }
+    function onChoice(e) {
+      if (!e.key || e.key === "cookieConsent" || e.key === ADULT_CONSENT_KEY) refreshChoice();
+    }
+    function onReturn(e) { if (e.persisted) refreshChoice(); }
+    window.addEventListener("storage", onChoice);
+    window.addEventListener("pageshow", onReturn);
+    return () => {
+      window.removeEventListener("storage", onChoice);
+      window.removeEventListener("pageshow", onReturn);
+    };
+  }, []);
+
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const checkoutSessionId = params.get("paiement") === "success"
       ? params.get("session_id")
@@ -596,7 +632,10 @@ export default function App() {
       savedSessionId = localStorage.getItem(PREMIUM_SESSION_STORAGE_KEY);
     } catch {}
     const sessionId = checkoutSessionId || savedSessionId;
-    if (params.get("paiement") === "cancel") window.history.replaceState({}, document.title, window.location.pathname);
+    if (params.get("paiement") === "cancel") {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      measureCheckout("cancel");
+    }
     if (!sessionId) { setCheckingAccess(false); return; }
 
     let cancelled = false;
@@ -624,6 +663,7 @@ export default function App() {
           if (analyticsAllowed()) {
             enableGoogleAnalytics();
             if (active) trackCommercialEvent("premium_access_verified");
+            measureCheckout(active ? "verified" : "inactive");
           }
         }
       })
@@ -914,10 +954,15 @@ export default function App() {
       if (controller.signal.aborted || !url || new URL(url).origin !== "https://checkout.stripe.com") throw new Error("url");
       trackCommercialEvent("checkout_session_ready");
       trackCommercialEvent("begin_checkout");
+      measureCheckout("start");
       window.location.assign(url);
     } catch {
       checkoutBusy.current = false;
       setPendingCheckout(false);
+      if (checkoutRequest.current === controller) {
+        measureCheckout("clear");
+        trackCommercialEvent("checkout_error");
+      }
       if (checkoutRequest.current === controller) setCheckoutError("Impossible d’ouvrir Stripe. Aucun paiement lancé depuis cet écran. Vous pouvez réessayer.");
     } finally { clearTimeout(timer); checkoutRequest.current = null; }
   }
@@ -932,6 +977,7 @@ export default function App() {
         localStorage.removeItem(ADULT_CONSENT_KEY);
         localStorage.removeItem(COMMERCIAL_STATE_KEY);
         setAdultAnalyticsConfirmed(false);
+        try { sessionStorage.removeItem("addysMeasuredCheckout"); } catch {}
       }
     } catch {}
     setCookieChoice(choice);

@@ -4,6 +4,7 @@ meta_description: "Découvrez des conseils simples et efficaces pour accompagner
 url: "/apprendre-a-lire"
 article_id: "SEO-ADD-016"
 article_type: "satellite"
+date_modified: "2026-12-21"
 ---
 
 # Comment favoriser l’apprentissage de la lecture à la maison
@@ -75,6 +76,8 @@ Une durée de cinq à quinze minutes peut suffire selon l’âge et la fatigue. 
 
 Arrêtez si les erreurs augmentent, si l’enfant devine tous les mots ou si la tension monte. Une pause n’est pas un abandon. Elle protège la disponibilité nécessaire pour recommencer.
 
+Votre enfant reconnaît les lettres mais ne parvient pas à les enchaîner ? Essayez de [réunir deux syllabes avec des cartes](/exercices-lecture-syllabes). Si le premier son reste difficile à repérer, commencez par [un jeu oral sans lettres](/exercices-phonemes-lecture).
+
 ## Combien de temps lire chaque jour ?
 
 Il n’existe pas de durée obligatoire pour toutes les familles. Un rituel court et prévisible est souvent plus durable : une histoire au coucher, dix minutes après le goûter ou un temps calme le week-end.
@@ -82,6 +85,8 @@ Il n’existe pas de durée obligatoire pour toutes les familles. Un rituel cour
 La lecture quotidienne peut alterner : l’enfant lit, l’adulte lit, chacun prend un personnage ou la famille écoute un livre audio. Le plaisir et la compréhension ne doivent pas disparaître derrière un objectif chiffré.
 
 Tenez compte de la journée scolaire. Un enfant très fatigué peut écouter un chapitre plutôt que déchiffrer. La régularité se construit sur plusieurs semaines, non sur l’obligation de réussir chaque soir.
+
+Si les mots sont justes mais que la séance s’allonge, observez [ce qui ralentit la lecture](/enfant-lit-lentement) avant de proposer un texte plus long.
 
 ## Quels livres choisir ?
 
