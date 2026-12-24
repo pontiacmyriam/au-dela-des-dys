@@ -775,6 +775,11 @@ export default function App() {
     index,
     hasActiveSubscription || previewQaAccess
   );
+  const fromFreeFinish = useRef(false);
+  useEffect(() => {
+    if (screen === "folderComplete" || screen === "parents") window.scrollTo(0, 0);
+    if (screen !== "parents") fromFreeFinish.current = false;
+  }, [screen]);
   const lastPaywallViewRef = useRef(null);
   useEffect(() => {
     if (screen !== "exercise" || !item || canAccessCurrentActivity) {
@@ -794,7 +799,13 @@ export default function App() {
   }, [screen, currentFolder, index, item, canAccessCurrentActivity, completedFolders, cookieChoice]);
   useEffect(() => {
     if (screen === "parents" && !loading && !checkingAccess && !accessUnknown && !hasActiveSubscription)
+    {
       trackCommercialEvent("parent_offer_view");
+      if (fromFreeFinish.current) {
+        fromFreeFinish.current = false;
+        trackCommercialEvent("parent_offer_from_finish");
+      }
+    }
     if (screen !== "parents") {
       checkoutRequest.current?.abort();
       checkoutRequest.current = null;
@@ -1774,12 +1785,15 @@ speech.volume = 1;
 
         <section className="parent-offer offer-v2" aria-label="Abonnement Au-delà des Dys">
           <h2>Le parcours complet <span>7,99 € par mois</span></h2>
-          <p>Les 22 activités de découverte et le scanner restent gratuits. L’abonnement donne accès aux activités supplémentaires de lecture et d’écriture.</p>
-          <ul>
+          <p>Votre enfant poursuit la lecture et les dictées à son rythme, avec des consignes audio à réécouter. Les 22 activités et le scanner restent gratuits.</p>
+          <details>
+            <summary style={{ cursor: "pointer", padding: "10px 0" }}>Voir 3 exemples du parcours</summary>
+            <ul>
             <li><strong>Sons complexes</strong> · Repérer « ou » dans poule, fou, moulin.</li>
             <li><strong>Dictée guidée</strong> · Écrire « La poule est ici. »</li>
             <li><strong>Lecture fluide</strong> · Lire « Le lapin court dans le pré. » à voix haute.</li>
-          </ul>
+            </ul>
+          </details>
           {checkingAccess ? <p role="status">Vérification de votre accès…</p> :
             accessUnknown ? <p role="alert">Accès non vérifié. Rechargez la page avant tout nouvel abonnement.</p> :
             hasActiveSubscription ? <p>Votre accès au parcours complet est actif.</p> :
@@ -2026,18 +2040,25 @@ speech.volume = 1;
     return renderAppShell(
       "exercise",
       <div className="world-victory" style={styles.finishCard}>
-        <img src="/robots/robot_happy.png" alt="robot" style={styles.finishRobot} />
+        <img src="/robots/robot_happy.png" alt="robot" style={completedFolder === FREE_FOLDER_KEY && !hasActiveSubscription && !previewQaAccess ? { ...styles.finishRobot, width: 72 } : styles.finishRobot} />
 
         <div className="island-unlocked-badge">🏝️ Île franchie !</div>
         <h1 style={styles.finishTitle}>🎉 Bravo !</h1>
 
-        <p style={styles.finishText}>
+        {(completedFolder !== FREE_FOLDER_KEY || hasActiveSubscription || previewQaAccess) && <p style={styles.finishText}>
           Tu as terminé le dossier{" "}
           <strong>{LABELS[completedFolder] || completedFolder}</strong>.
-        </p>
+        </p>}
 
         {completedFolder === FREE_FOLDER_KEY && !hasActiveSubscription && !previewQaAccess ? (
-          <button style={styles.btn} onClick={() => setScreen("parents")}>Voir la suite avec un parent</button>
+          <>
+            <p style={styles.finishText}>22 activités gratuites terminées ! Passe la main à un adulte.</p>
+            <button style={styles.btn} onClick={() => {
+              fromFreeFinish.current = true;
+              setScreen("parents");
+            }}>Suite avec un parent</button>
+            <p>Pour revenir plus tard, ouvrez l’espace Parents dans ce même navigateur. Gardez les données du site pour retrouver la progression.</p>
+          </>
         ) : nextFolder ? (
           <p style={styles.finishText}>
             Une nouvelle île t’attend : <strong>{LABELS[nextFolder]}</strong> !
